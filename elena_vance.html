@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "surface-bright": "#fff8f5",
+          "secondary-fixed-dim": "#bbcbb6",
+          "secondary-fixed": "#d7e7d1",
+          "on-secondary-fixed-variant": "#3c4b3a",
+          "on-primary-container": "#fffbff",
+          "on-background": "#1e1b19",
+          "surface": "#fff8f5",
+          "tertiary-container": "#767470",
+          "surface-container-low": "#faf2ef",
+          "error": "#ba1a1a",
+          "on-tertiary": "#ffffff",
+          "on-tertiary-container": "#fdffde",
+          "inverse-surface": "#33302e",
+          "surface-container-high": "#eee7e3",
+          "on-tertiary-fixed-variant": "#474743",
+          "on-secondary-fixed": "#111f11",
+          "primary-fixed-dim": "#ffb59c",
+          "surface-tint": "#a23e18",
+          "outline-variant": "#dec0b7",
+          "primary-container": "#bf542c",
+          "primary": "#9f3c16",
+          "tertiary": "#5d5c57",
+          "tertiary-fixed": "#e5e2dc",
+          "inverse-primary": "#ffb59c",
+          "outline": "#8a726a",
+          "on-secondary-container": "#586755",
+          "secondary-container": "#d4e4ce",
+          "on-surface-variant": "#57423b",
+          "on-secondary": "#ffffff",
+          "on-primary-fixed": "#390c00",
+          "error-container": "#ffdad6",
+          "on-error": "#ffffff",
+          "surface-container-highest": "#e8e1de",
+          "on-error-container": "#93000a",
+          "surface-variant": "#e8e1de",
+          "on-surface": "#1e1b19",
+          "surface-container": "#f4ece9",
+          "on-tertiary-fixed": "#1c1c18",
+          "secondary": "#536251",
+          "inverse-on-surface": "#f7efec",
+          "background": "#fff8f5",
+          "tertiary-fixed-dim": "#c9c6c1",
+          "surface-container-lowest": "#ffffff",
+          "on-primary-fixed-variant": "#822801",
+          "primary-fixed": "#ffdbcf",
+          "surface-dim": "#e0d9d5",
+          "on-primary": "#ffffff"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "space-xs": "0.375rem",
+          "space-sm": "0.75rem",
+          "space-lg": "3rem",
+          "space-xl": "6rem",
+          "gutter": "2rem",
+          "space-md": "1.5rem",
+          "margin": "3rem"
+        },
+        "fontFamily": {
+          "headline-sm": [
+            "Playfair Display"
+          ],
+          "headline-lg-mobile": [
+            "Playfair Display"
+          ],
+          "headline-lg": [
+            "Playfair Display"
+          ],
+          "body-sm": [
+            "\"Source Sans 3\""
+          ],
+          "label-md": [
+            "\"Source Sans 3\""
+          ],
+          "body-md": [
+            "\"Source Sans 3\""
+          ],
+          "body-lg": [
+            "\"Source Sans 3\""
+          ],
+          "headline-xl-mobile": [
+            "Playfair Display"
+          ],
+          "headline-md": [
+            "Playfair Display"
+          ],
+          "headline-xl": [
+            "Playfair Display"
+          ]
+        },
+        "fontSize": {
+          "headline-sm": [
+            "20px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg-mobile": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-lg": [
+            "40px",
+            {
+              "lineHeight": "48px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "body-sm": [
+            "13px",
+            {
+              "lineHeight": "20px",
+              "fontWeight": "400"
+            }
+          ],
+          "label-md": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "600"
+            }
+          ],
+          "body-md": [
+            "15px",
+            {
+              "lineHeight": "24px",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "18px",
+            {
+              "lineHeight": "28px",
+              "fontWeight": "400"
+            }
+          ],
+          "headline-xl-mobile": [
+            "36px",
+            {
+              "lineHeight": "44px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-md": [
+            "28px",
+            {
+              "lineHeight": "36px",
+              "fontWeight": "500"
+            }
+          ],
+          "headline-xl": [
+            "56px",
+            {
+              "lineHeight": "64px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "500"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body text-on-surface"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-20 max-w-7xl mx-auto px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><img alt="Artiste Viva Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAypFL_qaKoQDCRu9FWFay2guD55rqiA-0-s5e3SpOINw9Tt2-WUZD0BpNeS2u2ZvNT9Ve8n65PMdhrCYeas8XL6Fk9uu2b3OSK0sEN7lX3jN-5NImu81Hy_RnIZ_jv-skv-1ocyEZAegIhkxgiFt0i_urVQPtv4hVKmGYYMlUkMI9dZfPMT7kMQRlUFQvpXTjkhbvRr7M2Ox5L7RFVs_FhPeRpggl7KIKcuoeitd8GPoo9nkaMQ3vN"/><a class="font-headline-sm tracking-wide text-on-surface" data-path="home" href="#">Artiste Viva</a></div><nav class="hidden md:flex items-center gap-space-md" data-active-classes="bg-primary-container text-on-primary-container font-bold rounded-lg"><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="find-artists" href="#">Find Artists</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="for-events" href="#">For Events</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="become-an-artist" href="#">Become an Artist</a><a class="text-body-md text-on-surface-variant hover:text-on-surface transition-colors" data-path="log-in" href="#">Log In</a><a aria-current="page" class="px-space-md py-space-xs transition-colors shadow-sm bg-primary-container text-on-primary-container font-bold rounded-lg" data-path="book-an-artist" href="#">Book an Artist</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></nav></div></header><main class="w-full pt-20 bg-surface"><div class="flex flex-col w-full bg-surface text-on-surface">
+<!-- Top Banner & Gallery Showcase -->
+<section class="relative w-full h-[50vh] min-h-[400px] overflow-hidden bg-surface-container-high">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="An expansive gallery showcase banner featuring multiple classic and contemporary oil portrait masterpieces hanging on a warm textured ivory wall with dramatic studio track lighting casting soft golden glows." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCQTZ7ykf3pWZOpo77gI3bi3EQz2stul8gmY90lbH3B8DnxDvvmvOfweTR6IzPD8IMNglirxqbp62_EJeb7rAPCHsDrYPoe3V_NwRl8aa2duB0xb-JxlKRrVF2kOxSJb_kENlPo-JYAYnTrr_E2aWEZsOBOlxIUJE7BY9jL_HfkhVeTFlP0j6gyVTPvzlrnJF4g-Nu5py5dFgD2hh3e0uOtZNDY5txcPCBsC7WXuYV0zsAlh4Un6EKr')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/40 to-transparent"></div>
+<div class="absolute bottom-space-md left-gutter right-gutter max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-end gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden shadow-xl border-4 border-surface bg-surface-container-low shrink-0">
+<img alt="Elena Vance Portrait Headshot" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwTEP71JPqqW-2FUOun3jDhquZzPlksM4IOGKRIpFzsyXgCt_Wz-vSwdagp4OSwVimeXAzgBsE5UZWc7ckL5G609_8MMfgz42kYLCQfEZL6nYD7tbN-9N7Iv-z0dYSgWYb_a2RLCYgWxonw84wf9QyFV5jG0UCKw6VdfaoU47JF_uJXKvtZP_wEiDQ_2p-g-BidwY-r0vqP9QekSFU2FPS7ncupuHPHdc9OYzJvo0K-Pns9O620rAI"/>
+</div>
+<div class="space-y-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="px-space-xs py-0.5 bg-secondary-container text-on-secondary-container text-label-md rounded-full uppercase tracking-wider">Verified Artist</span>
+<span class="flex items-center text-primary font-semibold text-body-sm"><span class="material-symbols-outlined text-[16px] mr-0.5" style="font-variation-settings: 'FILL' 1;">star</span>4.9 (128 reviews)</span>
+</div>
+<h1 class="font-headline-lg md:text-headline-xl text-on-surface">Elena Vance</h1>
+<p class="text-body-md text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">location_on</span> Mumbai &amp; Goa, India
+          </p>
+</div>
+</div>
+<div class="flex gap-space-xs">
+<button class="px-space-md py-space-xs bg-surface-container-lowest text-on-surface border border-outline-variant rounded-lg text-body-md font-semibold hover:bg-surface-container transition-colors shadow-sm">Share Profile</button>
+<button class="px-space-md py-space-xs bg-primary text-on-primary rounded-lg text-body-md font-semibold hover:bg-primary-container transition-colors shadow-sm">Book Consultation</button>
+</div>
+</div>
+</section>
+<!-- Main Layout Grid -->
+<div class="max-w-7xl mx-auto px-gutter py-space-lg w-full grid grid-cols-1 lg:grid-cols-3 gap-space-lg items-start">
+<!-- Left 2 Columns: Main Content -->
+<div class="lg:col-span-2 space-y-space-xl">
+<!-- Navigation Sub-tabs -->
+<div class="flex border-b border-outline-variant gap-space-md overflow-x-auto">
+<button class="pb-space-sm text-body-md font-semibold text-primary border-b-2 border-primary whitespace-nowrap">Overview &amp; Bio</button>
+<button class="pb-space-sm text-body-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">Portfolio (6)</button>
+<button class="pb-space-sm text-body-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">Pricing &amp; Packages</button>
+<button class="pb-space-sm text-body-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">Reviews (128)</button>
+<button class="pb-space-sm text-body-md text-on-surface-variant hover:text-on-surface whitespace-nowrap">Availability</button>
+</div>
+<!-- About / Biography & Art Style -->
+<section class="space-y-space-md">
+<h2 class="font-headline-md text-on-surface">Biography &amp; Aesthetic</h2>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+          Professional portrait artist with over 12 years of experience specializing in classical oil and contemporary portraiture for discerning private clients, high-profile weddings, and institutional commissions. Elena's work captures not merely likeness, but the psychological depth and luminous presence of her subjects through traditional glazing techniques and rich, tactile brushwork.
+        </p>
+<div class="pt-space-sm">
+<h3 class="label-md text-on-surface uppercase tracking-wider mb-space-sm">Art Style &amp; Service Tags</h3>
+<div class="flex flex-wrap gap-space-xs">
+<span class="px-space-sm py-space-xs bg-secondary-container text-on-secondary-container text-body-sm rounded-full">Classical Oil</span>
+<span class="px-space-sm py-space-xs bg-secondary-container text-on-secondary-container text-body-sm rounded-full">Contemporary Realism</span>
+<span class="px-space-sm py-space-xs bg-secondary-container text-on-secondary-container text-body-sm rounded-full">Wedding Live Painting</span>
+<span class="px-space-sm py-space-xs bg-secondary-container text-on-secondary-container text-body-sm rounded-full">Heirloom Portrait</span>
+</div>
+</div>
+</section>
+<!-- Portfolio Grid -->
+<section class="space-y-space-md">
+<div class="flex justify-between items-baseline">
+<h2 class="font-headline-md text-on-surface">Selected Masterpieces</h2>
+<span class="text-body-sm text-on-surface-variant">High-resolution showcase</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Portfolio Item 1 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="h-80 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="An exquisite oil portrait of a young woman in Renaissance attire against a dark moody background, lit by a single dramatic light source emphasizing rich velvet textures and intricate lace collars." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD96JoN6RbFVpxVfW4_cKWaRW6vH3yyqdxl4xT2d5nDxipEPSu0yPB-b4FqBwJBrHHkT_41SraZPdoeAnYKC110TdxWZHaibCeGmqMzJ4QMQl1nwQzS_AWrd8xjA7FT2vN59ss8-iCh3rhLNt4_-3s7yMobpzIsjS4aaHGXeBNc0cc0HBOaQQ4pkGAhPZdDtO4Zx8qEJW5ZwXBy7Rv0Ur0e9WSKGsx-SdFcmGKsM1vcf3TOA8YErypG')"></div>
+<div class="p-space-md bg-surface flex justify-between items-center">
+<div>
+<h4 class="font-headline-sm text-on-surface">Lady of the Manor</h4>
+<p class="text-body-sm text-on-surface-variant">Oil on Belgian Linen, 30x40 in</p>
+</div>
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</div>
+</div>
+<!-- Portfolio Item 2 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="h-80 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A vibrant contemporary wedding live painting capturing a bride and groom during their first dance under ambient fairy lights, rendered with loose, expressive impasto brushstrokes and glowing warm tones." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAIW3KQ554US6l7gm28kBolmh2uhgCTigsD07eXRQJ5rI4V46vNBx0wFwwB-dIFomZV8dywobPUhMrXEwFUQjIQqcHD_d2dH6eNhgRdX71yFqm45IymNwdq7qng6nD_c_yoMdSTDuUdCVIOlwfBLWsukq5abyzHDnhWNthEzR1clU0ZrLz9rjC29mBxJIQuDNlVyrGCdiOoeykQdO43_OGN2ZmGZkyXFFTO323J5o8vl3UZB_HgusdD')"></div>
+<div class="p-space-md bg-surface flex justify-between items-center">
+<div>
+<h4 class="font-headline-sm text-on-surface">The First Dance, Udaipur</h4>
+<p class="text-body-sm text-on-surface-variant">Mixed Media on Canvas, 36x48 in</p>
+</div>
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</div>
+</div>
+<!-- Portfolio Item 3 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="h-80 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A solemn and dignified corporate executive headshot portrait in classical oil style, featuring deep chiaroscuro lighting and professional attire against a muted charcoal studio backdrop." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWCLzmC_OiSxyWtFGeFYv0at2UocwA-BDMutOIK15GX67BAmFMd6F44kd5zCvPmZSXUuFO0haD0GoQUEOk8OLMe6oKqX22OsX4PcL9ujmdYuwsCC2O0j8_y6mZESaJvNsW0BkfVWbn5wCsaiuKHw_6SjarS0VHeDgzW_bDGTGY69rE-6l33DpQ58U7ta3gDc4Ol-2w7ks_8OMbtx7lPsvU_xn4ErIb27iVUXMfNyQ8KAjTpoqZSo6d')"></div>
+<div class="p-space-md bg-surface flex justify-between items-center">
+<div>
+<h4 class="font-headline-sm text-on-surface">The Statesman</h4>
+<p class="text-body-sm text-on-surface-variant">Oil on Panel, 24x30 in</p>
+</div>
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</div>
+</div>
+<!-- Portfolio Item 4 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="h-80 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A heartwarming multi-generational family portrait set in a sunlit garden, showing authentic emotional expressions and rendered in a luminous realist style with botanical details." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCNDURcUNqTRt8UWC3adwdXbzZ60InbQj8v0TNkkhg2JoGUhP08oVWzqzXLdOUOgAQH452qAaXiG_mGRIzx0zOWh1306Qe1Dzn03cOJvy7I7wPJfyOBWfge8sIDe6v8Nyn5Zyhavlpb5InLSfpfqHO-0rmE5HFCYsL69aqPZuRTF91xCFX0LfSxsSRNpIQPz5s3SSCsWGrPeotnmg135NKjd-lE3KivhksiKwNmkKbUSGiPzG25gWPq')"></div>
+<div class="p-space-md bg-surface flex justify-between items-center">
+<div>
+<h4 class="font-headline-sm text-on-surface">The Kapoor Family Legacy</h4>
+<p class="text-body-sm text-on-surface-variant">Oil on Canvas, 48x60 in</p>
+</div>
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</div>
+</div>
+<!-- Portfolio Item 5 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="h-80 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="A delicate and intimate charcoal and oil sketch portrait of a child looking thoughtfully toward a sunlit window, highlighting soft skin tones and innocent curiosity." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDMD73-7zBjEsaU--TkRBYsEgLbx36WJ-N7-qK1qZeeFFjx33pcMPq7qI1O8KA4o7nh5R0lLnxhNyebw4cYi-UI6rjlr8UKt6SSvFrdlACJygxpPiAFW56zUwLySf2cpldNzMUqhVftU1cC9cTBDMKcRkeMsCK4xJzDkueIoOrHfeXyvHlPy3cpG0FyA8WKDvFjEok7G_ptBqFBzR94M4J4pG7_i0SW8lh3NAU1urLVac-01S0OjWc5')"></div>
+<div class="p-space-md bg-surface flex justify-between items-center">
+<div>
+<h4 class="font-headline-sm text-on-surface">Childhood Contemplation</h4>
+<p class="text-body-sm text-on-surface-variant">Oil and Charcoal, 20x24 in</p>
+</div>
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</div>
+</div>
+<!-- Portfolio Item 6 -->
+<div class="group relative bg-surface-container-low rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all cursor-pointer">
+<div class="h-80 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" data-alt="An opulent bridal portrait featuring intricate gold embroidery on a traditional red lehenga, captured with hyper-realistic detail and shimmering light reflections on silk and jewelry." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUrO1MezmQEIALYd3tDVgZy1rHvLKsV90P0Ii5wgf1oqEJkk639IwwQWy-knfQGC1wsTXsSkljVw83NXDeZL9hh_EgNaKC1tnPWhWnJGQPYies2XXBS7Xh3FggdWjBz1RLQZZY_7GH8DdtsJalvr-W_n7ZvzKgtoO4YDmO-nza2cFs1sfuyeH5u8yr5DSy81_tJCoQrLxsclQo4udQBZMmrqiGXp8oTtYqWwRnHDi_o-ZSEftOVN1j')"></div>
+<div class="p-space-md bg-surface flex justify-between items-center">
+<div>
+<h4 class="font-headline-sm text-on-surface">The Royal Bride</h4>
+<p class="text-body-sm text-on-surface-variant">Oil on Belgian Linen, 36x48 in</p>
+</div>
+<span class="material-symbols-outlined text-primary">zoom_in</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Pricing Packages & Commissions -->
+<section class="space-y-space-md">
+<h2 class="font-headline-md text-on-surface">Commissions &amp; Pricing</h2>
+<p class="text-body-md text-on-surface-variant">Each commission is crafted using archival-grade materials guaranteed to last generations. Select a package below to initiate your order.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md pt-space-sm">
+<!-- Package 1 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between shadow-sm">
+<div class="space-y-space-sm">
+<span class="text-label-md text-primary uppercase">Standard Commission</span>
+<h3 class="font-headline-sm text-on-surface">Solo Portrait</h3>
+<p class="text-body-sm text-on-surface-variant">Ideal for individual professional headshots, commemorative milestones, or personal tributes.</p>
+<div class="text-headline-sm text-on-surface pt-space-xs">₹25,000</div>
+<ul class="space-y-space-xs text-body-sm text-on-surface-variant pt-space-xs">
+<li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Canvas size: 24 x 30 inches</li>
+<li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Includes 2 revision rounds</li>
+<li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Certificate of Authenticity</li>
+</ul>
+</div>
+<button class="mt-space-md w-full py-space-xs bg-primary text-on-primary rounded-lg text-body-md font-semibold hover:bg-primary-container transition-colors text-center">Select Package</button>
+</div>
+<!-- Package 2 -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col justify-between shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-primary text-on-primary text-label-md px-space-md py-1 rounded-bl-lg font-bold">Most Popular</div>
+<div class="space-y-space-sm">
+<span class="text-label-md text-primary uppercase">Masterpiece Commission</span>
+<h3 class="font-headline-sm text-on-surface">Couple / Family Heirloom</h3>
+<p class="text-body-sm text-on-surface-variant">A grand centerpiece canvas designed to capture lineage, partnership, and unforgettable family bonds.</p>
+<div class="text-headline-sm text-on-surface pt-space-xs">₹48,000</div>
+<ul class="space-y-space-xs text-body-sm text-on-surface-variant pt-space-xs">
+<li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Canvas size: 36 x 48 inches</li>
+<li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Custom hand-carved framing included</li>
+<li class="flex items-center gap-space-xs"><span class="material-symbols-outlined text-primary text-[16px]">check</span> Unlimited revisions during sketching stage</li>
+</ul>
+</div>
+<button class="mt-space-md w-full py-space-xs bg-primary text-on-primary rounded-lg text-body-md font-semibold hover:bg-primary-container transition-colors text-center">Select Package</button>
+</div>
+</div>
+</section>
+<!-- Verified Customer Reviews -->
+<section class="space-y-space-md">
+<div class="flex justify-between items-center">
+<h2 class="font-headline-md text-on-surface">Verified Customer Reviews</h2>
+<div class="flex items-center gap-1 text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9 out of 5.0</span>
+</div>
+</div>
+<div class="space-y-space-md">
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-xs">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-semibold text-on-secondary-container">AR</div>
+<div>
+<h4 class="font-headline-sm text-on-surface text-body-md font-bold">Aarav R.</h4>
+<p class="text-body-sm text-on-surface-variant">Mumbai, India</p>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface pt-space-xs">"Elena captured my parents' 50th anniversary portrait with breathtaking grace. The texture of the oils and the warmth in their expressions leave everyone who visits our home speechless."</p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-xs">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-space-xs">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center font-semibold text-on-secondary-container">PD</div>
+<div>
+<h4 class="font-headline-sm text-on-surface text-body-md font-bold">Priya D.</h4>
+<p class="text-body-sm text-on-surface-variant">Goa, India</p>
+</div>
+</div>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+<p class="text-body-md text-on-surface pt-space-xs">"Having Elena paint our wedding live in Goa was the absolute highlight of the celebration. Guests were mesmerized watching the canvas come alive through the evening."</p>
+</div>
+</div>
+</section>
+<!-- Availability Calendar Preview -->
+<section class="space-y-space-md">
+<h2 class="font-headline-md text-on-surface">Availability Calendar</h2>
+<p class="text-body-md text-on-surface-variant">Elena currently accepts 3 bespoke commissions per month to ensure absolute attention to detail.</p>
+<div class="bg-surface-container-low p-space-md rounded-xl space-y-space-md">
+<div class="flex justify-between items-center">
+<h3 class="font-headline-sm text-on-surface">Upcoming Slots: Q1 / Q2 2025</h3>
+<span class="text-body-sm font-semibold text-primary">2 Slots Remaining</span>
+</div>
+<div class="grid grid-cols-3 gap-space-xs text-center">
+<div class="p-space-sm bg-surface rounded-lg border border-outline-variant">
+<div class="text-label-md uppercase text-on-surface-variant">January</div>
+<div class="text-body-md font-bold text-error pt-1">Fully Booked</div>
+</div>
+<div class="p-space-sm bg-surface rounded-lg border border-outline-variant shadow-sm">
+<div class="text-label-md uppercase text-on-surface-variant">February</div>
+<div class="text-body-md font-bold text-primary pt-1">1 Slot Left</div>
+</div>
+<div class="p-space-sm bg-surface rounded-lg border border-outline-variant shadow-sm">
+<div class="text-label-md uppercase text-on-surface-variant">March</div>
+<div class="text-body-md font-bold text-primary pt-1">1 Slot Left</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Booking Card -->
+<div class="lg:col-span-1 sticky top-28 space-y-space-md">
+<div class="bg-surface-container-low p-space-md rounded-xl shadow-md border border-outline-variant/50 space-y-space-md">
+<div class="flex justify-between items-baseline">
+<div>
+<span class="text-label-md text-on-surface-variant uppercase">Commission Pricing</span>
+<div class="text-headline-lg text-on-surface font-headline-sm">From ₹25,000</div>
+</div>
+<span class="px-space-xs py-0.5 bg-secondary-container text-on-secondary-container text-label-md rounded">Verified</span>
+</div>
+<div class="space-y-space-xs pt-space-xs border-t border-outline-variant">
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">schedule</span>
+<span>Typically responds within 2 hours</span>
+</div>
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">palette</span>
+<span>Includes consultation &amp; digital proofs</span>
+</div>
+<div class="flex items-center gap-space-xs text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">verified_user</span>
+<span>Archival materials &amp; authenticity cert</span>
+</div>
+</div>
+<div class="space-y-space-xs pt-space-xs">
+<button class="w-full py-space-sm bg-primary text-on-primary rounded-lg text-body-md font-semibold hover:bg-primary-container transition-colors shadow-sm text-center">Request a Quote</button>
+<button class="w-full py-space-sm bg-surface text-on-surface border border-outline-variant rounded-lg text-body-md font-semibold hover:bg-surface-container transition-colors text-center">Check Availability</button>
+</div>
+<p class="text-body-sm text-center text-on-surface-variant pt-space-xs">You won't be charged until you approve the commission brief.</p>
+</div>
+</div>
+</div>
+</div></main><footer class="w-full bg-surface-container-low py-space-lg"><div class="max-w-7xl mx-auto px-gutter grid grid-cols-1 md:grid-cols-4 gap-space-lg"><div class="space-y-space-sm"><h3 class="font-headline-sm text-on-surface">Artiste Viva</h3><p class="text-body-sm text-on-surface-variant">A curated marketplace for high-end artisanal portraiture and gallery-grade commissions.</p></div><div class="space-y-space-sm"><h4 class="label-md text-on-surface uppercase">Navigation</h4><ul class="space-y-space-xs text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface" data-path="find-artists" href="#">Find Artists</a></li><li><a class="hover:text-on-surface" data-path="how-it-works" href="#">How It Works</a></li><li><a class="hover:text-on-surface" data-path="for-events" href="#">For Events</a></li><li><a class="hover:text-on-surface" data-path="become-an-artist" href="#">Become an Artist</a></li></ul></div><div class="space-y-space-sm"><h4 class="label-md text-on-surface uppercase">Legal &amp; Privacy</h4><ul class="space-y-space-xs text-body-sm text-on-surface-variant"><li><a class="hover:text-on-surface" href="#">Terms of Service</a></li><li><a class="hover:text-on-surface" href="#">Privacy Policy</a></li><li><a class="hover:text-on-surface" href="#">Artist Agreement</a></li></ul></div><div class="space-y-space-sm"><h4 class="label-md text-on-surface uppercase">Newsletter</h4><p class="text-body-sm text-on-surface-variant">Receive weekly highlights from our global artist network.</p><div class="flex gap-space-xs"><input class="px-space-sm py-space-xs bg-surface-container border border-outline-variant rounded text-body-sm w-full focus:outline-none focus:border-primary" placeholder="Your email address" type="email"/><button class="px-space-sm py-space-xs bg-primary text-on-primary rounded text-body-sm font-semibold">Join</button></div></div></div><div class="max-w-7xl mx-auto px-gutter mt-space-lg pt-space-md border-t border-outline-variant flex flex-col md:flex-row items-center justify-between text-body-sm text-on-surface-variant"><p>© 2024 Artiste Viva. All rights reserved.</p><div class="flex gap-space-md mt-space-sm md:mt-0"><a class="hover:text-on-surface" href="#">Instagram</a><a class="hover:text-on-surface" href="#">Pinterest</a><a class="hover:text-on-surface" href="#">Twitter</a></div></div></footer></body></html>

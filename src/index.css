@@ -1,0 +1,1018 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: #FAF8F2;
+  --color-on-background: #171717;
+  --color-surface: #FAF8F2;
+  --color-on-surface: #171717;
+  --color-on-surface-variant: #6F6A60;
+  
+  --color-primary: #B99A5B;
+  --color-on-primary: #171717;
+  --color-primary-container: #A38548;
+  --color-on-primary-container: #FAF8F2;
+  
+  --color-secondary: #6F6A60;
+  --color-on-secondary: #FAF8F2;
+  --color-secondary-container: #E8E1D4;
+  --color-on-secondary-container: #171717;
+  
+  --color-outline: #D4CBBC;
+  --color-outline-variant: #E8E1D4;
+  
+  --color-surface-container: #F4EFE6;
+  --color-surface-container-low: #F8F5EE;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-high: #EFEAE0;
+  --color-surface-container-highest: #E8E1D4;
+  
+  --color-surface-variant: #E8E1D4;
+  --color-surface-tint: #B99A5B;
+  
+  --color-error: #BA1A1A;
+  --color-on-error: #FFFFFF;
+  --color-error-container: #FFDAD6;
+  --color-on-error-container: #410002;
+
+  --spacing-margin: 3rem;
+  --spacing-space-sm: 0.75rem;
+  --spacing-space-xs: 0.375rem;
+  --spacing-gutter: 2rem;
+  --spacing-space-xl: 6rem;
+  --spacing-space-lg: 3rem;
+  --spacing-space-md: 1.5rem;
+
+  --font-sans: "Source Sans 3", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, sans-serif;
+  --font-serif: "Space Grotesk", "Source Sans 3", system-ui, sans-serif;
+  --font-editorial: "Space Grotesk", "Source Sans 3", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Source Sans 3", system-ui, sans-serif;
+  --font-mono: "Space Grotesk", "Source Sans 3", system-ui, sans-serif;
+  --font-handwritten: "Space Grotesk", "Source Sans 3", system-ui, sans-serif;
+
+  --radius-sm: 0.125rem;
+  --radius-DEFAULT: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+}
+
+@layer base {
+  :root {
+    --bg-main: #FAF8F2;
+    --bg-secondary: #F4EFE6;
+    --bg-card: #FFFFFF;
+    --bg-placard: #FFFFFF;
+    --bg-matting: #FAF8F2;
+    --text-primary: #121110;
+    --text-secondary: #4A463E;
+    --text-muted: #6E685C;
+    --text-gold: #8C6D2B;
+    --accent-gold: #B99A5B;
+    --border-subtle: #E8E1D4;
+    --border-accent: #B99A5B;
+    color-scheme: light;
+  }
+
+  html.dark {
+    --bg-main: #0F0F0D;
+    --bg-secondary: #1C1C19;
+    --bg-card: #181816;
+    --bg-placard: #141412;
+    --bg-matting: #0F0F0D;
+    --text-primary: #FAF8F2;
+    --text-secondary: #E8E1D4;
+    --text-muted: #B3ADA2;
+    --text-gold: #D8B772;
+    --accent-gold: #C5A565;
+    --border-subtle: #2D2B26;
+    --border-accent: #C5A565;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+    background-color: var(--bg-main);
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4, .font-serif, .font-serif-editorial {
+    font-family: 'Space Grotesk', 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+  }
+}
+
+/* Elegant Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-gold);
+}
+
+/* Editorial Primary Button */
+.btn-editorial-primary {
+  background-color: #B99A5B;
+  color: #171717;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border-radius: 0.25rem;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+}
+.btn-editorial-primary:hover {
+  background-color: #A38548;
+  color: #FAF8F2;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(185, 154, 91, 0.25);
+}
+
+/* Editorial Ghost / Secondary Button */
+.btn-editorial-secondary {
+  background-color: #FAF8F2;
+  color: #171717;
+  font-family: 'Source Sans 3', sans-serif;
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.875rem 2rem;
+  border-radius: 0.25rem;
+  border: 1px solid #E8E1D4;
+  transition: all 0.25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.btn-editorial-secondary:hover {
+  border-color: #B99A5B;
+  background-color: #F4EFE6;
+  color: #171717;
+}
+
+/* Editorial Cards */
+.editorial-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E8E1D4;
+  border-radius: 0.375rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.editorial-card:hover {
+  border-color: #B99A5B;
+  box-shadow: 0 16px 36px rgba(23, 23, 23, 0.06);
+  transform: translateY(-2px);
+}
+
+.img-zoom-container {
+  overflow: hidden;
+  border-radius: 0.25rem;
+}
+.img-zoom-container img {
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.img-zoom-container:hover img {
+  transform: scale(1.03);
+}
+
+/* Gold Accent Link */
+.gold-link {
+  color: #B99A5B;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  transition: gap 0.25s ease, color 0.25s ease;
+}
+.gold-link:hover {
+  color: #A38548;
+  gap: 0.625rem;
+}
+
+/* Section Rule */
+.section-divider {
+  height: 1px;
+  background-color: #E8E1D4;
+  width: 100%;
+}
+
+/* Subtle Art-Inspired Sticker Animations */
+@keyframes stickerFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(1.5deg);
+  }
+}
+
+@keyframes stickerFloatDelayed {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-3.5px) rotate(-1.5deg);
+  }
+}
+
+@keyframes stickerSway {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.sticker-float {
+  animation: stickerFloat 5s ease-in-out infinite;
+}
+
+.sticker-float-delayed {
+  animation: stickerFloatDelayed 6.5s ease-in-out infinite 1.2s;
+}
+
+.sticker-sway {
+  animation: stickerSway 7s ease-in-out infinite;
+}
+
+/* Continuous Running Artwork Reel / Marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex !important;
+  width: max-content !important;
+  animation: marqueeScroll 22s linear infinite !important;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-duration: 60s !important;
+  }
+}
+
+/* "The Living Gallery" Aesthetic Enhancements */
+.paper-grain {
+  background-color: var(--bg-main, #FAF8F2);
+  background-image: radial-gradient(rgba(23, 23, 23, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+html.dark .paper-grain {
+  background-image: radial-gradient(rgba(250, 248, 242, 0.04) 1px, transparent 0);
+}
+
+/* Gallery Framework Components */
+.gallery-frame {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.gallery-frame:hover {
+  border-color: var(--accent-gold);
+  box-shadow: 0 16px 36px -6px rgba(0, 0, 0, 0.16);
+  transform: translateY(-3px);
+}
+
+.gallery-placard {
+  background-color: var(--bg-placard);
+  border-top: 1px solid var(--border-subtle);
+  padding: 1rem 1.125rem;
+  position: relative;
+  color: var(--text-primary);
+}
+
+.matting-inner {
+  padding: 0.625rem;
+  background-color: var(--bg-matting);
+  border: 1px solid var(--border-subtle);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Light Mode High-Contrast Text Legibility */
+.text-\[\#171717\],
+.text-\[\#121110\] {
+  color: #121110 !important;
+}
+.text-\[\#6F6A60\],
+.text-\[\#3D3933\] {
+  color: #4A463E !important;
+}
+.text-\[\#6F6A60\]\/70,
+.text-\[\#6F6A60\]\/80 {
+  color: #6E685C !important;
+}
+.text-\[\#B99A5B\],
+.text-\[\#8C6D2B\] {
+  color: #8C6D2B !important;
+}
+
+/* High-Contrast Action Buttons */
+.bg-\[\#B99A5B\],
+button.bg-\[\#B99A5B\],
+a.bg-\[\#B99A5B\],
+.btn-editorial-primary {
+  color: #121110 !important;
+  font-weight: 700 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker-float,
+  .sticker-float-delayed,
+  .sticker-sway {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Dark Theme Overrides & Luxury Midnight Palettes
+   ========================================================================== */
+html.dark {
+  --color-background: #0F0F0D;
+  --color-on-background: #FAF8F2;
+  --color-surface: #181816;
+  --color-on-surface: #FAF8F2;
+  --color-on-surface-variant: #D1C9BD;
+  --bg-main: #0F0F0D;
+  --bg-secondary: #1C1C19;
+  --bg-card: #181816;
+  --bg-placard: #141412;
+  --bg-matting: #0F0F0D;
+  --text-primary: #FAF8F2;
+  --text-secondary: #E8E1D4;
+  --text-muted: #B3ADA2;
+  --text-gold: #D8B772;
+  --accent-gold: #C5A565;
+  --border-subtle: #2D2B26;
+  --border-accent: #C5A565;
+  background-color: #0F0F0D;
+  color: #FAF8F2;
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0F0F0D;
+  color: #FAF8F2;
+}
+
+/* Gallery Frames in Dark Mode */
+html.dark .gallery-frame {
+  background-color: #181816 !important;
+  border-color: #2D2B26 !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6) !important;
+}
+html.dark .gallery-frame:hover {
+  border-color: #C5A565 !important;
+}
+
+html.dark .gallery-placard {
+  background-color: #141412 !important;
+  border-top-color: #2D2B26 !important;
+  color: #FAF8F2 !important;
+}
+
+html.dark .matting-inner {
+  background-color: #0F0F0D !important;
+  border-color: #2D2B26 !important;
+}
+
+/* Background mappings */
+html.dark .bg-\[\#FAF8F2\] {
+  background-color: #0F0F0D !important;
+}
+html.dark .bg-\[\#FAF8F2\]\/90 {
+  background-color: rgba(15, 15, 13, 0.9) !important;
+}
+html.dark .bg-\[\#FAF8F2\]\/95 {
+  background-color: rgba(15, 15, 13, 0.95) !important;
+}
+html.dark .bg-\[\#FAF8F2\]\/98 {
+  background-color: rgba(15, 15, 13, 0.98) !important;
+}
+html.dark .bg-\[\#FFFFFF\],
+html.dark .bg-white {
+  background-color: #181816 !important;
+}
+html.dark .bg-\[\#FFFFFF\]\/90,
+html.dark .bg-white\/90 {
+  background-color: rgba(24, 24, 22, 0.9) !important;
+}
+html.dark .bg-\[\#FFFFFF\]\/95,
+html.dark .bg-white\/95 {
+  background-color: rgba(24, 24, 22, 0.95) !important;
+}
+html.dark .bg-\[\#F4EFE6\] {
+  background-color: #21201B !important;
+}
+html.dark .bg-\[\#E8E1D4\] {
+  background-color: #2D2B26 !important;
+}
+
+/* Text color mappings in Dark Mode: ALL Names, Details, Bios, Specs guaranteed visible */
+html.dark .text-\[\#171717\],
+html.dark .text-\[\#121110\] {
+  color: #FAF8F2 !important;
+}
+html.dark .text-\[\#171717\]\/70,
+html.dark .text-\[\#171717\]\/90,
+html.dark .text-\[\#121110\]\/70,
+html.dark .text-\[\#121110\]\/90 {
+  color: rgba(250, 248, 242, 0.9) !important;
+}
+html.dark .text-\[\#6F6A60\],
+html.dark .text-\[\#3D3933\] {
+  color: #E8E1D4 !important;
+}
+html.dark .text-\[\#6F6A60\]\/40,
+html.dark .text-\[\#6F6A60\]\/50,
+html.dark .text-\[\#6F6A60\]\/60,
+html.dark .text-\[\#6F6A60\]\/70,
+html.dark .text-\[\#6F6A60\]\/80,
+html.dark .text-\[\#3D3933\]\/70,
+html.dark .text-\[\#3D3933\]\/80 {
+  color: #D1C9BD !important;
+}
+html.dark .text-\[\#333333\] {
+  color: #E8E1D4 !important;
+}
+html.dark .text-\[\#B99A5B\],
+html.dark .text-\[\#8C6D2B\] {
+  color: #D8B772 !important;
+}
+
+/* Buttons in Dark Mode keep bold, readable dark text on gold button background */
+html.dark .bg-\[\#B99A5B\],
+html.dark button.bg-\[\#B99A5B\],
+html.dark a.bg-\[\#B99A5B\],
+html.dark .btn-editorial-primary {
+  color: #121110 !important;
+  font-weight: 700 !important;
+}
+
+/* Border mappings */
+html.dark .border-\[\#E8E1D4\] {
+  border-color: #2D2B26 !important;
+}
+html.dark .border-\[\#FAF8F2\] {
+  border-color: #2D2B26 !important;
+}
+
+/* Components in Dark Mode */
+html.dark .editorial-card {
+  background-color: #181816 !important;
+  border-color: #2D2B26 !important;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45) !important;
+}
+html.dark .editorial-card:hover {
+  border-color: #B99A5B !important;
+}
+html.dark .btn-editorial-secondary {
+  background-color: #181816 !important;
+  color: #FAF8F2 !important;
+  border-color: #2D2B26 !important;
+}
+html.dark .btn-editorial-secondary:hover {
+  background-color: #21201B !important;
+  border-color: #B99A5B !important;
+  color: #FAF8F2 !important;
+}
+html.dark .section-divider {
+  background-color: #2D2B26 !important;
+}
+
+/* Form inputs and textareas in dark mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]),
+html.dark textarea,
+html.dark select {
+  background-color: #181816;
+  color: #FAF8F2;
+  border-color: #2D2B26;
+}
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #8C867A !important;
+}
+
+/* Scrollbar in dark mode */
+html.dark ::-webkit-scrollbar-track {
+  background: #141412 !important;
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2D2B26 !important;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #B99A5B !important;
+}
+
+/* Art stickers adaptation in dark mode: golden/ivory line art on dark grounds */
+html.dark svg path[stroke="#171717"],
+html.dark svg circle[stroke="#171717"],
+html.dark svg ellipse[stroke="#171717"],
+html.dark svg line[stroke="#171717"],
+html.dark svg rect[stroke="#171717"] {
+  stroke: #C5A565 !important;
+}
+html.dark svg path[fill="#FAF8F2"],
+html.dark svg path[fill="#FFFDF9"],
+html.dark svg ellipse[fill="#FAF8F2"],
+html.dark svg circle[fill="#FAF8F2"],
+html.dark svg circle[fill="#FFFDF9"] {
+  fill: #181816 !important;
+}
+html.dark svg text {
+  fill: #FAF8F2 !important;
+}
+
+/* ==========================================================================
+   Mobile & Phone Layout Enhancements
+   ========================================================================== */
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-area-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================================
+   Editorial Hero Floating & Subtle Motion Animations
+   ========================================================================== */
+@keyframes editorialFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes editorialFloatDelayed {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(8px);
+  }
+}
+
+@keyframes editorialFloatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(0.8deg);
+  }
+}
+
+@keyframes spinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-editorial-float {
+  animation: editorialFloat 6s ease-in-out infinite;
+}
+
+.animate-editorial-float-delayed {
+  animation: editorialFloatDelayed 7s ease-in-out infinite 1.2s;
+}
+
+.animate-editorial-float-slow {
+  animation: editorialFloatSlow 8s ease-in-out infinite 0.6s;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-editorial-float,
+  .animate-editorial-float-delayed,
+  .animate-editorial-float-slow,
+  .animate-spin-slow {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   Tactile Creative Portfolio Design System Styles (Inspired by Portfolio Reference)
+   ========================================================================== */
+.bg-paper-ruled,
+.bg-notebook-ruled {
+  background-color: #FAF8F5;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 31px,
+    rgba(180, 195, 215, 0.4) 32px
+  );
+}
+:where(.dark, .dark *) .bg-paper-ruled,
+:where(.dark, .dark *) .bg-notebook-ruled {
+  background-color: #121110;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 31px,
+    rgba(55, 52, 45, 0.5) 32px
+  );
+}
+
+.bg-paper-grid {
+  background-size: 28px 28px;
+  background-image: 
+    linear-gradient(to right, rgba(212, 203, 188, 0.25) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(212, 203, 188, 0.25) 1px, transparent 1px);
+}
+:where(.dark, .dark *) .bg-paper-grid {
+  background-image: 
+    linear-gradient(to right, rgba(45, 43, 38, 0.35) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(45, 43, 38, 0.35) 1px, transparent 1px);
+}
+
+/* Polaroid & Paper Matting Card */
+.polaroid-card {
+  background: #FFFFFF;
+  border: 1px solid #E8E1D4;
+  box-shadow: 0 4px 14px -2px rgba(18, 17, 16, 0.08), 0 2px 6px -1px rgba(18, 17, 16, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+:where(.dark, .dark *) .polaroid-card {
+  background: #181816;
+  border-color: #2D2B26;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.4);
+}
+
+/* Washi Tape Strip Simulation */
+.washi-tape-strip {
+  position: relative;
+}
+.washi-tape-strip::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.5deg);
+  width: 54px;
+  height: 16px;
+  background: rgba(254, 240, 199, 0.88);
+  border: 1px dashed rgba(217, 119, 6, 0.4);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  z-index: 25;
+  pointer-events: none;
+}
+:where(.dark, .dark *) .washi-tape-strip::after {
+  background: rgba(70, 60, 42, 0.9);
+  border-color: rgba(217, 180, 100, 0.4);
+}
+
+/* Washi Tape Corner Accents */
+.washi-tape-corner-left {
+  position: relative;
+}
+.washi-tape-corner-left::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -12px;
+  width: 42px;
+  height: 15px;
+  background: rgba(254, 240, 199, 0.88);
+  border: 1px dashed rgba(217, 119, 6, 0.4);
+  transform: rotate(-35deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  z-index: 25;
+  pointer-events: none;
+}
+.washi-tape-corner-right {
+  position: relative;
+}
+.washi-tape-corner-right::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  right: -12px;
+  width: 42px;
+  height: 15px;
+  background: rgba(254, 240, 199, 0.88);
+  border: 1px dashed rgba(217, 119, 6, 0.4);
+  transform: rotate(35deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* File Folder Notched Tab Cards (as in Reference 'FEATURED WORKS') */
+.folder-tab-black {
+  position: relative;
+  background: #141312;
+  color: #FAF8F5;
+  border-radius: 0 14px 14px 14px;
+}
+.folder-tab-black::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 120px;
+  height: 14px;
+  background: #141312;
+  border-radius: 8px 8px 0 0;
+}
+
+.folder-tab-yellow {
+  position: relative;
+  background: #F4C430;
+  color: #121110;
+  border-radius: 0 14px 14px 14px;
+}
+.folder-tab-yellow::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 120px;
+  height: 14px;
+  background: #F4C430;
+  border-radius: 8px 8px 0 0;
+}
+
+.folder-tab-red {
+  position: relative;
+  background: #B91C1C;
+  color: #FAF8F5;
+  border-radius: 0 14px 14px 14px;
+}
+.folder-tab-red::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 0;
+  width: 120px;
+  height: 14px;
+  background: #B91C1C;
+  border-radius: 8px 8px 0 0;
+}
+
+.font-mono {
+  font-family: 'Space Grotesk', 'Source Sans 3', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Bold Block / Display Typography (Unified Space Grotesk) */
+.font-block-display,
+.font-pixel,
+.pixel-heading {
+  font-family: 'Space Grotesk', 'Source Sans 3', system-ui, sans-serif !important;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* Subtitle / Note Typography (Unified Space Grotesk) */
+.font-handwritten,
+.handwriting-note {
+  font-family: 'Space Grotesk', 'Source Sans 3', system-ui, sans-serif !important;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+:focus-visible {
+  outline: 2px solid #B99A5B;
+  outline-offset: 2px;
+}
+
+/* Grotesque Headline / Display (Hero Reference Style) */
+.font-headline {
+  font-family: 'Space Grotesk', 'Source Sans 3', system-ui, -apple-system, sans-serif !important;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* Sticky Note Styles (Pastel Paper blocks) */
+.sticky-note-yellow {
+  background: #FEF9C3;
+  color: #713F12;
+  border: 1px solid rgba(234, 179, 8, 0.4);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.sticky-note-mint {
+  background: #DCFCE7;
+  color: #14532D;
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.sticky-note-sky {
+  background: #E0F2FE;
+  color: #0C4A6E;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+.sticky-note-coral {
+  background: #FFE4E6;
+  color: #881337;
+  border: 1px solid rgba(251, 113, 133, 0.4);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+/* Tab Pill Active (as shown in the top header of reference) */
+.tab-pill-active {
+  background-color: #FACC15 !important;
+  color: #121110 !important;
+  font-weight: 800 !important;
+  border-color: #EAB308 !important;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* =========================================================================
+   SCROLL-REVEAL SYSTEM: BIDIRECTIONAL SCROLL-UP & SCROLL-DOWN ANIMATIONS
+   Smooth slide & fade when entering viewport (scrolling up or down).
+   Resets when leaving viewport so elements animate again upon return.
+   Subtle movement (18px-22px) preserves typography & prevents layout shift.
+   Hysteresis + cooldown prevents flicker or repeated rapid triggers.
+   Strictly respects prefers-reduced-motion.
+   ========================================================================= */
+
+/* Base element scroll reveal: subtle slide & fade */
+html.js-scroll-reveal .scroll-reveal,
+html.js-scroll-reveal [data-scroll-reveal="true"] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: 
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+html.js-scroll-reveal .scroll-reveal.is-revealed,
+html.js-scroll-reveal [data-scroll-reveal="true"].is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Variant: Artwork & Artist Cards (subtle scale 0.98 -> 1 + slide 18px -> 0) */
+html.js-scroll-reveal .scroll-reveal-card {
+  opacity: 0;
+  transform: translateY(18px) scale(0.985);
+  transition: 
+    opacity 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+html.js-scroll-reveal .scroll-reveal-card.is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Variant: Page Sections (gentle 22px upward float) */
+html.js-scroll-reveal .scroll-reveal-section {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: 
+    opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  backface-visibility: hidden;
+}
+
+html.js-scroll-reveal .scroll-reveal-section.is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+/* Stagger Delays for Artwork Grids & Columns */
+.scroll-stagger-1, [data-stagger="1"] { transition-delay: 60ms; }
+.scroll-stagger-2, [data-stagger="2"] { transition-delay: 120ms; }
+.scroll-stagger-3, [data-stagger="3"] { transition-delay: 180ms; }
+.scroll-stagger-4, [data-stagger="4"] { transition-delay: 240ms; }
+.scroll-stagger-5, [data-stagger="5"] { transition-delay: 300ms; }
+.scroll-stagger-6, [data-stagger="6"] { transition-delay: 360ms; }
+
+@media (max-width: 767px) {
+  .scroll-stagger-1, .scroll-stagger-2, .scroll-stagger-3,
+  .scroll-stagger-4, .scroll-stagger-5, .scroll-stagger-6,
+  [data-stagger] {
+    transition-delay: 0ms !important;
+  }
+}
+
+/* Reduced-motion preference: disable animations completely for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html.js-scroll-reveal .scroll-reveal,
+  html.js-scroll-reveal .scroll-reveal.is-revealed,
+  html.js-scroll-reveal .scroll-reveal-card,
+  html.js-scroll-reveal .scroll-reveal-card.is-revealed,
+  html.js-scroll-reveal .scroll-reveal-section,
+  html.js-scroll-reveal .scroll-reveal-section.is-revealed,
+  html.js-scroll-reveal [data-scroll-reveal],
+  html.js-scroll-reveal [data-scroll-reveal].is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+    will-change: auto !important;
+  }
+}
+
+/* Completely remove / hide Next.js Dev Tool overlay & indicators */
+nextjs-portal,
+script[data-nextjs-dev-overlay],
+[data-nextjs-dev-overlay],
+[data-nextjs-dev-tools],
+#next-dev-tools,
+#nextjs-dev-tools,
+[data-nextjs-toast],
+div[data-nextjs-route-announcer],
+.nextjs-toast-errors,
+#__next-build-watcher,
+div:has(> [data-nextjs-dev-tools]),
+div:has(> [data-nextjs-dev-overlay]) {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  left: -99999px !important;
+  top: -99999px !important;
+  width: 0 !important;
+  height: 0 !important;
+  clip: rect(0, 0, 0, 0) !important;
+  overflow: hidden !important;
+  z-index: -9999 !important;
+}
+
+/* Custom scrollbar hiding utility for horizontal scrolling cards on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+

@@ -1,0 +1,343 @@
+{
+  "name": "projects/3395431688538126513",
+  "title": "Artiste Viva",
+  "visibility": "PRIVATE",
+  "createTime": "2026-09-22T09:23:24.739418Z",
+  "updateTime": "2026-09-22T13:40:29.753792Z",
+  "projectType": "TEXT_TO_UI_PRO",
+  "thumbnailScreenshot": {
+    "name": "projects/3395431688538126513/screens/ca00429be7a049feb57d92614a9ea4b5/fileEntries/screenshot",
+    "downloadUrl": "https://lh3.googleusercontent.com/aida/AEtjO1WJJFqMI1io_cutX9VT4SstIT6N14AgeVSkAGxo3BgNMvYnmTiwL85Hn-jN8r1v7il8bVWbZj_bXrYqo2FL46kewW_fzeCV_EMorKaCGRyxGve2mEcQKMUHTULVCVv3HAlVLjOrd-YkpWKWJJU70sznPT9vUbEHgHnZX_e9acIx1w4rH_83m2P9t--HEriUaWsTMiAsGGy9Tx3lPg9e-0r_qxVGEiKi02-KBxsncDELjfc7KcnsxmwEOk0"
+  },
+  "origin": "STITCH",
+  "deviceType": "DESKTOP",
+  "designTheme": {
+    "colorMode": "LIGHT",
+    "font": "PLAYFAIR_DISPLAY",
+    "roundness": "ROUND_FOUR",
+    "customColor": "#c85a32",
+    "headlineFont": "PLAYFAIR_DISPLAY",
+    "bodyFont": "SOURCE_SANS_3",
+    "labelFont": "SOURCE_SANS_3",
+    "namedColors": {
+      "on_tertiary_fixed_variant": "#474743",
+      "on_primary_fixed_variant": "#822801",
+      "surface_container_high": "#eee7e3",
+      "tertiary_container": "#767470",
+      "on_surface": "#1e1b19",
+      "surface_bright": "#fff8f5",
+      "on_secondary_fixed_variant": "#3c4b3a",
+      "inverse_on_surface": "#f7efec",
+      "on_secondary_container": "#586755",
+      "on_primary_fixed": "#390c00",
+      "on_tertiary": "#ffffff",
+      "on_tertiary_container": "#fdffde",
+      "surface_variant": "#e8e1de",
+      "tertiary_fixed_dim": "#c9c6c1",
+      "inverse_primary": "#ffb59c",
+      "background": "#fff8f5",
+      "primary": "#9f3c16",
+      "surface_container_low": "#faf2ef",
+      "primary_container": "#bf542c",
+      "on_primary_container": "#fffbff",
+      "outline": "#8a726a",
+      "surface_container_lowest": "#ffffff",
+      "surface_dim": "#e0d9d5",
+      "tertiary_fixed": "#e5e2dc",
+      "primary_fixed_dim": "#ffb59c",
+      "surface": "#fff8f5",
+      "secondary_container": "#d4e4ce",
+      "secondary_fixed_dim": "#bbcbb6",
+      "primary_fixed": "#ffdbcf",
+      "secondary": "#536251",
+      "error": "#ba1a1a",
+      "secondary_fixed": "#d7e7d1",
+      "on_primary": "#ffffff",
+      "outline_variant": "#dec0b7",
+      "surface_container": "#f4ece9",
+      "on_error_container": "#93000a",
+      "tertiary": "#5d5c57",
+      "on_tertiary_fixed": "#1c1c18",
+      "surface_tint": "#a23e18",
+      "on_secondary_fixed": "#111f11",
+      "on_secondary": "#ffffff",
+      "error_container": "#ffdad6",
+      "inverse_surface": "#33302e",
+      "on_surface_variant": "#57423b",
+      "on_error": "#ffffff",
+      "on_background": "#1e1b19",
+      "surface_container_highest": "#e8e1de"
+    },
+    "designMd": "---\nname: Warm Artisanal Editorial\ncolors:\n  surface: '#fff8f5'\n  surface-dim: '#e0d9d5'\n  surface-bright: '#fff8f5'\n  surface-container-lowest: '#ffffff'\n  surface-container-low: '#faf2ef'\n  surface-container: '#f4ece9'\n  surface-container-high: '#eee7e3'\n  surface-container-highest: '#e8e1de'\n  on-surface: '#1e1b19'\n  on-surface-variant: '#57423b'\n  inverse-surface: '#33302e'\n  inverse-on-surface: '#f7efec'\n  outline: '#8a726a'\n  outline-variant: '#dec0b7'\n  surface-tint: '#a23e18'\n  primary: '#9f3c16'\n  on-primary: '#ffffff'\n  primary-container: '#bf542c'\n  on-primary-container: '#fffbff'\n  inverse-primary: '#ffb59c'\n  secondary: '#536251'\n  on-secondary: '#ffffff'\n  secondary-container: '#d4e4ce'\n  on-secondary-container: '#586755'\n  tertiary: '#5d5c57'\n  on-tertiary: '#ffffff'\n  tertiary-container: '#767470'\n  on-tertiary-container: '#fdffde'\n  error: '#ba1a1a'\n  on-error: '#ffffff'\n  error-container: '#ffdad6'\n  on-error-container: '#93000a'\n  primary-fixed: '#ffdbcf'\n  primary-fixed-dim: '#ffb59c'\n  on-primary-fixed: '#390c00'\n  on-primary-fixed-variant: '#822801'\n  secondary-fixed: '#d7e7d1'\n  secondary-fixed-dim: '#bbcbb6'\n  on-secondary-fixed: '#111f11'\n  on-secondary-fixed-variant: '#3c4b3a'\n  tertiary-fixed: '#e5e2dc'\n  tertiary-fixed-dim: '#c9c6c1'\n  on-tertiary-fixed: '#1c1c18'\n  on-tertiary-fixed-variant: '#474743'\n  background: '#fff8f5'\n  on-background: '#1e1b19'\n  surface-variant: '#e8e1de'\ntypography:\n  headline-xl:\n    fontFamily: Playfair Display\n    fontSize: 56px\n    fontWeight: '500'\n    lineHeight: 64px\n    letterSpacing: -0.02em\n  headline-xl-mobile:\n    fontFamily: Playfair Display\n    fontSize: 36px\n    fontWeight: '500'\n    lineHeight: 44px\n    letterSpacing: -0.01em\n  headline-lg:\n    fontFamily: Playfair Display\n    fontSize: 40px\n    fontWeight: '500'\n    lineHeight: 48px\n    letterSpacing: -0.01em\n  headline-lg-mobile:\n    fontFamily: Playfair Display\n    fontSize: 28px\n    fontWeight: '500'\n    lineHeight: 36px\n  headline-md:\n    fontFamily: Playfair Display\n    fontSize: 28px\n    fontWeight: '500'\n    lineHeight: 36px\n  headline-sm:\n    fontFamily: Playfair Display\n    fontSize: 20px\n    fontWeight: '600'\n    lineHeight: 28px\n  body-lg:\n    fontFamily: Source Sans 3\n    fontSize: 18px\n    fontWeight: '400'\n    lineHeight: 28px\n  body-md:\n    fontFamily: Source Sans 3\n    fontSize: 15px\n    fontWeight: '400'\n    lineHeight: 24px\n  body-sm:\n    fontFamily: Source Sans 3\n    fontSize: 13px\n    fontWeight: '400'\n    lineHeight: 20px\n  label-md:\n    fontFamily: Source Sans 3\n    fontSize: 12px\n    fontWeight: '600'\n    lineHeight: 16px\n    letterSpacing: 0.05em\nrounded:\n  sm: 0.125rem\n  DEFAULT: 0.25rem\n  md: 0.375rem\n  lg: 0.5rem\n  xl: 0.75rem\n  full: 9999px\nspacing:\n  gutter: 2rem\n  margin: 3rem\n  space-xs: 0.375rem\n  space-sm: 0.75rem\n  space-md: 1.5rem\n  space-lg: 3rem\n  space-xl: 6rem\n---\n\n## Brand & Style\n\nThis design system establishes a warm, artistic, premium, and deeply human marketplace aesthetic tailored for high-end artisanal goods and curated art. The emotional response is one of tactile intimacy, gallery-like sophistication, and quiet luxury. \n\nWe draw from a **Minimalism meets Editorial** style movement, prioritizing heavy whitespace, exquisite typographic contrast, subtle organic textures, and ultra-refined structural framing. The interface feels less like a sterile digital storefront and more like a physical exhibition catalog turned into a seamless digital journey.\n\n## Colors\n\nThe palette is grounded in natural, earthy tones that evoke warmth, paper, and terracotta. \n\n- **Primary Accent (`#C85A32`):** A rich, grounded terracotta/coral used sparingly for primary actions, critical interactive states, and focal brand moments.\n- **Secondary Accent (`#8A9A86`):** A muted sage that introduces a calm, botanical counter-balance for tags, badges, and subtle highlights.\n- **Tertiary Accent (`#EFECE6`):** A soft beige used for container backgrounds, subtle section dividers, and secondary surface layers.\n- **Neutrals:** Dominated by a warm ivory canvas (`#FDFBF7`) for the background, paired with deep charcoal (`#2A2725`) for high-legibility, editorial-grade text and fine structural strokes.\n\n## Typography\n\nThe typographic hierarchy relies on a classic editorial pairing: **Playfair Display** for high-impact, literary headlines that bring grace and personality, paired with **Source Sans 3** for clean, legible, utilitarian UI text and body copy. \n\nEnsure generous line heights and tight tracking on large editorial headings to mimic print magazine layouts. Labels and metadata should always be tracked out slightly to reinforce the curated, archival feel.\n\n## Layout & Spacing\n\nWe employ a **fluid editorial grid** system that breathes. Content is structured around generous outer margins and wide gutters to give large portrait artworks and curated products room to exist. \n\n- **Desktop:** Utilize a 12-column asymmetric grid where hero imagery can break boundaries. Outer canvas margins should be expansive (`3rem` to `6rem`) to maintain the gallery atmosphere.\n- **Tablet:** Compress outer margins to `2rem` while preserving internal component spacing rhythm.\n- **Mobile:** Simplify to a single-column or scrolling card rail with `1rem` margins, ensuring touch targets remain comfortable without sacrificing the delicate whitespace rhythm.\n\n## Elevation & Depth\n\nDepth is handled with extreme subtlety, avoiding harsh drop shadows in favor of **ambient, warm-tinted shadows** and **low-contrast outlines**. \n\nSurfaces are primarily distinguished by tonal layering—using the soft beige (`#EFECE6`) against the warm ivory background (`#FDFBF7`). When elevation is required for floating cards or dropdown menus, apply ultra-soft, diffused shadows tinted with deep charcoal at very low opacity (`rgba(42, 39, 37, 0.06)`), paired with paper-thin borders (`1px solid rgba(42, 39, 37, 0.08)`).\n\n## Shapes\n\nThe shape language is restrained and architectural (`roundedness` level 1). UI elements feature subtle, soft corners (`0.25rem` for inputs and small tags, `0.5rem` for cards and modals) to prevent the interface from feeling overly clinical or sharp, while maintaining an upscale, adult editorial posture. Avoid pill shapes entirely except for specific status tags.\n\n## Components\n\n- **Buttons:** Primary buttons are solid terracotta (`#C85A32`) with deep charcoal or ivory text, sharp rectangular geometry softened by minimal radius, and generous horizontal padding. Secondary buttons use transparent backgrounds with a thin charcoal border.\n- **Cards:** Designed for large portrait artwork. Feature edge-to-edge media with text metadata cleanly aligned below using generous whitespace. Borders are whisper-thin; hover states trigger a gentle lift via ambient shadow.\n- **Input Fields:** Clean, un-intrusive rectangular fields with soft beige backgrounds, thin charcoal borders, and generous internal padding. Focus states swap the border to terracotta.\n- **Chips & Tags:** Small, capsule or softly rounded labels using muted sage (`#8A9A86`) backgrounds with dark text, signaling categories or editorial curation tags.\n- **Checkboxes & Radio Buttons:** Custom square and circular indicators with thin charcoal outlines, checking on with a solid terracotta fill.\n- **Lists:** Clean typographic lists separated by hairline rules in lieu of heavy container lines, optimizing for readability in editorial listings.",
+    "colorVariant": "FIDELITY",
+    "overridePrimaryColor": "#c85a32",
+    "overrideSecondaryColor": "#8a9a86",
+    "overrideTertiaryColor": "#efece6",
+    "overrideNeutralColor": "#2a2725",
+    "spacingScale": 2,
+    "typography": {
+      "headline-xl-mobile": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "36px",
+        "fontWeight": "500",
+        "lineHeight": "44px",
+        "letterSpacing": "-0.01em"
+      },
+      "label-md": {
+        "fontFamily": "Source Sans 3",
+        "fontSize": "12px",
+        "fontWeight": "600",
+        "lineHeight": "16px",
+        "letterSpacing": "0.05em"
+      },
+      "headline-lg-mobile": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "28px",
+        "fontWeight": "500",
+        "lineHeight": "36px"
+      },
+      "headline-md": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "28px",
+        "fontWeight": "500",
+        "lineHeight": "36px"
+      },
+      "headline-sm": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "20px",
+        "fontWeight": "600",
+        "lineHeight": "28px"
+      },
+      "body-lg": {
+        "fontFamily": "Source Sans 3",
+        "fontSize": "18px",
+        "fontWeight": "400",
+        "lineHeight": "28px"
+      },
+      "headline-lg": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "40px",
+        "fontWeight": "500",
+        "lineHeight": "48px",
+        "letterSpacing": "-0.01em"
+      },
+      "body-md": {
+        "fontFamily": "Source Sans 3",
+        "fontSize": "15px",
+        "fontWeight": "400",
+        "lineHeight": "24px"
+      },
+      "headline-xl": {
+        "fontFamily": "Playfair Display",
+        "fontSize": "56px",
+        "fontWeight": "500",
+        "lineHeight": "64px",
+        "letterSpacing": "-0.02em"
+      },
+      "body-sm": {
+        "fontFamily": "Source Sans 3",
+        "fontSize": "13px",
+        "fontWeight": "400",
+        "lineHeight": "20px"
+      }
+    },
+    "spacing": {
+      "space-md": "1.5rem",
+      "space-sm": "0.75rem",
+      "space-lg": "3rem",
+      "space-xs": "0.375rem",
+      "space-xl": "6rem",
+      "gutter": "2rem",
+      "margin": "3rem"
+    },
+    "headlineFontFamily": "Playfair Display",
+    "bodyFontFamily": "Source Sans 3",
+    "labelFontFamily": "Source Sans 3"
+  },
+  "screenInstances": [
+    {
+      "id": "0ad75363f2ad4f3bad79dea4e19d85f6",
+      "sourceScreen": "projects/3395431688538126513/screens/0ad75363f2ad4f3bad79dea4e19d85f6",
+      "x": 1600,
+      "width": 512,
+      "height": 512,
+      "hidden": true
+    },
+    {
+      "id": "13f0336fb3884716bf0eeaf28c61affe",
+      "sourceScreen": "projects/3395431688538126513/screens/13f0336fb3884716bf0eeaf28c61affe",
+      "x": 3520,
+      "width": 1280,
+      "height": 1969,
+      "hidden": true
+    },
+    {
+      "id": "2478e075f40d405bbe3f2ec132eadc52",
+      "sourceScreen": "projects/3395431688538126513/screens/2478e075f40d405bbe3f2ec132eadc52",
+      "x": 2176,
+      "width": 1280,
+      "height": 5420,
+      "hidden": true
+    },
+    {
+      "id": "2ceef5844f5d429292f952eb18be5ea9",
+      "sourceScreen": "projects/3395431688538126513/screens/2ceef5844f5d429292f952eb18be5ea9",
+      "x": 1344,
+      "y": 17949,
+      "width": 1280,
+      "height": 2074
+    },
+    {
+      "id": "361cc489b14a4e4eafc1856bbaa92ac8",
+      "sourceScreen": "projects/3395431688538126513/screens/361cc489b14a4e4eafc1856bbaa92ac8",
+      "x": 2688,
+      "y": 17949,
+      "width": 1280,
+      "height": 2743
+    },
+    {
+      "id": "4086faf68cb54a7983ccfe9bf4ff9893",
+      "sourceScreen": "projects/3395431688538126513/screens/4086faf68cb54a7983ccfe9bf4ff9893",
+      "x": 6208,
+      "width": 1280,
+      "height": 1618,
+      "hidden": true
+    },
+    {
+      "id": "77b94f988caf4d22a08cf446d771b966",
+      "sourceScreen": "projects/3395431688538126513/screens/77b94f988caf4d22a08cf446d771b966",
+      "x": 2176,
+      "y": 5676,
+      "width": 1280,
+      "height": 6087,
+      "hidden": true
+    },
+    {
+      "id": "851fd541933643cfa2f05976fdb04f29",
+      "sourceScreen": "projects/3395431688538126513/screens/851fd541933643cfa2f05976fdb04f29",
+      "x": 6208,
+      "y": 5676,
+      "width": 1280,
+      "height": 2706,
+      "hidden": true
+    },
+    {
+      "id": "923f4b53873b4b24807a21437103a897",
+      "sourceScreen": "projects/3395431688538126513/screens/923f4b53873b4b24807a21437103a897",
+      "y": 17949,
+      "width": 1280,
+      "height": 5521
+    },
+    {
+      "id": "9265eafd206d41b595fa6ef3a1328fc2",
+      "sourceScreen": "projects/3395431688538126513/screens/9265eafd206d41b595fa6ef3a1328fc2",
+      "x": 3520,
+      "y": 5676,
+      "width": 1280,
+      "height": 3396,
+      "hidden": true
+    },
+    {
+      "id": "92f7761f3887445a83f3d61aacca9d65",
+      "sourceScreen": "projects/3395431688538126513/screens/92f7761f3887445a83f3d61aacca9d65",
+      "x": 1344,
+      "y": 12019,
+      "width": 1280,
+      "height": 3103
+    },
+    {
+      "id": "9b4aee54b30347258153563f75e26c11",
+      "sourceScreen": "projects/3395431688538126513/screens/9b4aee54b30347258153563f75e26c11",
+      "x": 1600,
+      "y": 5676,
+      "width": 512,
+      "height": 512,
+      "hidden": true
+    },
+    {
+      "id": "9d2f2ef69a244d40a801821da3c5a8b4",
+      "sourceScreen": "projects/3395431688538126513/screens/9d2f2ef69a244d40a801821da3c5a8b4",
+      "x": 4032,
+      "y": 17949,
+      "width": 1280,
+      "height": 2541
+    },
+    {
+      "id": "a87fd189107045629abe7ec7e051a9c7",
+      "sourceScreen": "projects/3395431688538126513/screens/a87fd189107045629abe7ec7e051a9c7",
+      "y": 12019,
+      "width": 1280,
+      "height": 5673
+    },
+    {
+      "id": "assets_490c59e179664ddcacc691aa71389c57",
+      "y": 5676,
+      "width": 960,
+      "height": 540,
+      "hidden": true,
+      "sourceAsset": "assets/490c59e179664ddcacc691aa71389c57",
+      "type": "DESIGN_SYSTEM_INSTANCE"
+    },
+    {
+      "id": "assets_d60de6bee31c4c828ae60b513510e01d",
+      "x": 576,
+      "width": 960,
+      "height": 540,
+      "hidden": true,
+      "sourceAsset": "assets/d60de6bee31c4c828ae60b513510e01d",
+      "type": "DESIGN_SYSTEM_INSTANCE"
+    },
+    {
+      "id": "b41f94c31f3148a6b19b2fd29945d5a9",
+      "sourceScreen": "projects/3395431688538126513/screens/b41f94c31f3148a6b19b2fd29945d5a9",
+      "x": 10240,
+      "width": 1280,
+      "height": 4255,
+      "hidden": true
+    },
+    {
+      "id": "b9cefc2dd5da4e74b5600ecdf9327316",
+      "sourceScreen": "projects/3395431688538126513/screens/b9cefc2dd5da4e74b5600ecdf9327316",
+      "x": 8896,
+      "width": 1280,
+      "height": 1485,
+      "hidden": true
+    },
+    {
+      "id": "ca00429be7a049feb57d92614a9ea4b5",
+      "sourceScreen": "projects/3395431688538126513/screens/ca00429be7a049feb57d92614a9ea4b5",
+      "width": 512,
+      "height": 512,
+      "hidden": true
+    },
+    {
+      "id": "de4ac41da90f44be8d99ab8438b023bc",
+      "sourceScreen": "projects/3395431688538126513/screens/de4ac41da90f44be8d99ab8438b023bc",
+      "x": 2688,
+      "y": 12019,
+      "width": 1280,
+      "height": 2023
+    },
+    {
+      "id": "fa3971ce4bdb4add821cd959148f550e",
+      "sourceScreen": "projects/3395431688538126513/screens/fa3971ce4bdb4add821cd959148f550e",
+      "x": 4864,
+      "y": 5676,
+      "width": 1280,
+      "height": 1858,
+      "hidden": true
+    },
+    {
+      "id": "fde6af31eca545528a516043799641ab",
+      "sourceScreen": "projects/3395431688538126513/screens/fde6af31eca545528a516043799641ab",
+      "x": 1024,
+      "y": 5676,
+      "width": 512,
+      "height": 512,
+      "hidden": true
+    }
+  ],
+  "metadata": {
+    "userRole": "OWNER"
+  }
+}
