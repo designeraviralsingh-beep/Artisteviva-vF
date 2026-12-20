@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Sparkles, ArrowLeft, ArrowRight, ShieldCheck, CheckCircle2, Palette, Layers, Award } from "lucide-react";
 import { MARKETPLACE_ARTISTS } from "@/data/artistsMarketplaceData";
-import { ART_STYLES, matchArtistToStyle } from "../page";
+import { ART_STYLES, matchArtistToStyle } from "../portraitStyles";
 import ArtistSalonCard from "@/components/ArtistSalonCard";
 import { subscribeLiveSync } from "@/lib/liveSync";
 

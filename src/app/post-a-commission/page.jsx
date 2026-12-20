@@ -8,7 +8,7 @@ import confetti from "canvas-confetti";
 // Post Commission
 
 
-export default function PostCommissionPage({ onAddCommissionRequest, showToast }) {
+export default function PostCommissionPage() {
   const navigate = useRouter();
 
   const [projectType, setProjectType] = useState("Custom Portrait");
@@ -27,26 +27,6 @@ export default function PostCommissionPage({ onAddCommissionRequest, showToast }
     e.preventDefault();
     const generatedId = "AV-MATCH-" + Math.floor(1000 + Math.random() * 9000);
     setRefId(generatedId);
-
-    const newReq = {
-      id: Date.now(),
-      refNumber: generatedId,
-      dateSubmitted: new Date().toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" }),
-      artistName: "Artiste Viva Curator Match",
-      artistAvatar: "https://images.unsplash.com/photo-1577083552431-6e5fd01aa342?auto=format&fit=crop&w=400&q=80",
-      projectType,
-      medium: preferredMedium,
-      size: "16\" x 20\" (Custom)",
-      budget,
-      city,
-      status: "Artist reviewing",
-      statusStep: 2,
-      references: [],
-      contact: { fullName: name, email, phone, contactMethod: "Phone/Email" },
-      details: description || "General open commission brief submitted to marketplace",
-    };
-
-    if (onAddCommissionRequest) onAddCommissionRequest(newReq);
 
     // Persist as inquiry in database
     try {
@@ -76,7 +56,6 @@ export default function PostCommissionPage({ onAddCommissionRequest, showToast }
 
     setSubmitted(true);
     confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
-    if (showToast) showToast("General commission brief posted!", "success");
   };
 
   return (

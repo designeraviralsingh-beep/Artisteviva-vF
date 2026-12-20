@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "node scripts/build-dist.mjs",
-    "build:next": "next build",
+    "build:next": "next build --webpack",
     "build:dist": "node scripts/build-dist.mjs",
     "start": "next start",
     "lint": "oxlint src",
