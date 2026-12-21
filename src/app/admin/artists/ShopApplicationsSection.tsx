@@ -63,9 +63,12 @@ export default function ShopApplicationsSection({
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
 
   // Filter only shop seller applications
-  const shopApps = applications.filter(
-    (app) => app.applicationType === 'shop_seller' || app.formData?.productTitle || app.formData?.artStyleName
-  );
+  const shopApps = applications.filter((app) => {
+    const type = app.applicationType || app.application_type;
+    if (type === 'shop_seller') return true;
+    if (type === 'portrait_artist') return false;
+    return Boolean(app.formData?.productTitle || app.formData?.artStyleName);
+  });
 
   const pendingApps = shopApps.filter((a) => a.status === 'pending');
   const approvedApps = shopApps.filter((a) => a.status === 'approved');

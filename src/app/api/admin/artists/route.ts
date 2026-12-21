@@ -2,6 +2,9 @@ import { NextResponse } from 'next/server';
 import { getOwnerSession } from '@/lib/auth';
 import { getAllArtists, createArtist } from '@/lib/db';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 export async function GET(req: Request) {
   const session = await getOwnerSession();
   if (!session.isAuthenticated) {
@@ -12,7 +15,10 @@ export async function GET(req: Request) {
   const status = searchParams.get('status') || undefined;
 
   const artists = getAllArtists(status);
-  return NextResponse.json({ success: true, artists });
+  return NextResponse.json(
+    { success: true, artists },
+    { headers: { 'Cache-Control': 'no-store, no-cache, must-revalidate, max-age=0' } }
+  );
 }
 
 export async function POST(req: Request) {

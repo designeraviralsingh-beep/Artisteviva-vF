@@ -59,9 +59,10 @@ export function getDb(): DatabaseSync {
 
   dbInstance = new DatabaseSync(dbPath);
 
-  // Set WAL mode for faster and reliable concurrent operations
+  // Set WAL mode & busy timeout for faster and reliable concurrent operations
   try {
     dbInstance.exec('PRAGMA journal_mode = WAL;');
+    dbInstance.exec('PRAGMA busy_timeout = 5000;');
   } catch {}
 
   // Initialize Schema
@@ -1151,11 +1152,24 @@ export function getArtistById(id: string): any | null {
   return attachDynamicArtistRating(mapRowToArtist(row));
 }
 
+export function normalizeArtworkSurfacesText(raw: unknown, fallback = 'Paper, Canvas'): string {
+  const list = Array.isArray(raw)
+    ? raw.map((s) => String(s || '').trim()).filter(Boolean)
+    : typeof raw === 'string'
+    ? raw
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+  const unique = Array.from(new Set(list));
+  return unique.length > 0 ? unique.join(', ') : fallback;
+}
+
 export function createArtist(data: any): any {
   const db = getDb();
   const now = new Date().toISOString();
   const id = data.id || `art_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-  const slug = generateSlug(data.slug || data.name);
+  const slug = generateSlug(data.slug || data.name) || `artist-${Date.now().toString(36)}`;
 
   // Check unique slug
   let uniqueSlug = slug;
@@ -1218,7 +1232,7 @@ export function createArtist(data: any): any {
     Number(data.waitlistDays || 0),
     JSON.stringify(data.cardPhotos || []),
     data.sizesAndRates || '',
-    Array.isArray(data.artworkSurfaces) ? data.artworkSurfaces.join(', ') : (data.artworkSurfaces || 'Paper, Canvas'),
+    normalizeArtworkSurfacesText(data.artworkSurfaces ?? data.surfaces, 'Paper, Canvas'),
     data.story || '',
     JSON.stringify(data.storyLinks || []),
     data.studioImage || '',
@@ -1275,6 +1289,7 @@ export function updateArtist(id: string, data: any): any {
       social_links = ?,
       status = ?,
       is_featured = ?,
+      application_id = ?,
       waitlist_days = ?,
       card_photos = ?,
       sizes_and_rates = ?,
@@ -1313,11 +1328,12 @@ export function updateArtist(id: string, data: any): any {
     JSON.stringify(data.socialLinks ?? safeJsonParse(existing.social_links, {})),
     data.status ?? existing.status,
     data.isFeatured !== undefined ? (data.isFeatured ? 1 : 0) : existing.is_featured,
+    data.applicationId !== undefined ? (data.applicationId || null) : existing.application_id,
     data.waitlistDays !== undefined ? Number(data.waitlistDays) : (existing.waitlist_days ?? 0),
     data.cardPhotos !== undefined ? JSON.stringify(data.cardPhotos) : (existing.card_photos ?? '[]'),
     data.sizesAndRates !== undefined ? data.sizesAndRates : (existing.sizes_and_rates ?? ''),
-    data.artworkSurfaces !== undefined
-      ? (Array.isArray(data.artworkSurfaces) ? data.artworkSurfaces.join(', ') : data.artworkSurfaces)
+    (data.artworkSurfaces !== undefined || data.surfaces !== undefined)
+      ? normalizeArtworkSurfacesText(data.artworkSurfaces ?? data.surfaces, '')
       : (existing.artwork_surfaces ?? 'Paper, Canvas'),
     data.story !== undefined ? data.story : (existing.story ?? ''),
     data.storyLinks !== undefined ? JSON.stringify(data.storyLinks) : (existing.story_links ?? '[]'),

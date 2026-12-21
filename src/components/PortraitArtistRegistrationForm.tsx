@@ -19,7 +19,7 @@ export default function PortraitArtistRegistrationForm({ onSubmitted }: { onSubm
     state: "",
     pincode: "",
     preferredStyle: "Charcoal & Graphite",
-    artworkSurfaces: "Paper", // Exactly two options: "Paper" or "Canvas"
+    artworkSurfaces: ["Paper"] as string[], // Supports "Paper", "Canvas", or both
     sizesAndRates: `A4 (8" × 10") – ₹1,500\nA3 (12" × 16") – ₹2,500`,
     extraHeadCharge: "800",
     turnaroundDays: "7",
@@ -108,6 +108,15 @@ export default function PortraitArtistRegistrationForm({ onSubmitted }: { onSubm
       return;
     }
 
+    // Validate at least one artwork surface (Paper and/or Canvas)
+    const selectedSurfaces = formData.artworkSurfaces.filter((s) =>
+      artworkSurfacesOptions.includes(s)
+    );
+    if (selectedSurfaces.length === 0) {
+      setErrorMessage("Please select at least one Artwork Surface (Paper and/or Canvas).");
+      return;
+    }
+
     // Validate 6 portfolio photos
     if (portfolioPhotos.length < 6) {
       setErrorMessage(`Please upload at least 6 portfolio photos. (Currently uploaded: ${portfolioPhotos.length}/6)`);
@@ -158,8 +167,8 @@ export default function PortraitArtistRegistrationForm({ onSubmitted }: { onSubm
             rawPreferredStyle: formData.preferredStyle,
             otherStyleSpecification: formData.otherStyleSpecification.trim(),
             additionalCharges: formData.additionalCharges.trim(),
-            artworkSurfaces: formData.artworkSurfaces,
-            surfaces: formData.artworkSurfaces ? [formData.artworkSurfaces] : [],
+            artworkSurfaces: selectedSurfaces.join(", "),
+            surfaces: selectedSurfaces,
             sizesAndRates: formData.sizesAndRates.trim(),
             extraHeadCharge: formData.extraHeadCharge !== "" ? Math.max(0, Number(formData.extraHeadCharge) || 0) : 0,
             turnaroundDays: Number(formData.turnaroundDays) || 7,
@@ -412,32 +421,43 @@ export default function PortraitArtistRegistrationForm({ onSubmitted }: { onSubm
 
             <div>
               <label className="block text-[11px] font-mono uppercase tracking-wider text-[#6F6A60] dark:text-[#A8A196] mb-1.5 font-bold">
-                Artwork Surfaces *
+                Artwork Surfaces (Paper / Canvas) *
               </label>
               <div className="grid grid-cols-2 gap-2 mt-1">
-                {artworkSurfacesOptions.map((surface) => (
-                  <label
-                    key={surface}
-                    className={`flex items-center justify-center gap-2 p-3 border-2 rounded-xl cursor-pointer transition-all text-xs font-mono font-bold uppercase ${
-                      formData.artworkSurfaces === surface
-                        ? "bg-[#FACC15]/20 dark:bg-[#FACC15]/10 border-[#121110] dark:border-[#FACC15] text-[#121110] dark:text-[#FACC15] shadow-xs"
-                        : "bg-[#FAF8F5] dark:bg-[#201E1A] border-[#E8E1D4] dark:border-[#3D3A32] text-[#6F6A60] dark:text-[#A8A196] hover:border-[#B99A5B]"
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="artworkSurfaces"
-                      value={surface}
-                      checked={formData.artworkSurfaces === surface}
-                      onChange={(e) => setFormData({ ...formData, artworkSurfaces: e.target.value })}
-                      className="accent-[#B99A5B]"
-                    />
-                    <span>{surface}</span>
-                  </label>
-                ))}
+                {artworkSurfacesOptions.map((surface) => {
+                  const isSelected = formData.artworkSurfaces.includes(surface);
+                  return (
+                    <label
+                      key={surface}
+                      className={`flex items-center justify-center gap-2 p-3 border-2 rounded-xl cursor-pointer transition-all text-xs font-mono font-bold uppercase ${
+                        isSelected
+                          ? "bg-[#FACC15]/20 dark:bg-[#FACC15]/10 border-[#121110] dark:border-[#FACC15] text-[#121110] dark:text-[#FACC15] shadow-xs"
+                          : "bg-[#FAF8F5] dark:bg-[#201E1A] border-[#E8E1D4] dark:border-[#3D3A32] text-[#6F6A60] dark:text-[#A8A196] hover:border-[#B99A5B]"
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        name="artworkSurfaces"
+                        value={surface}
+                        checked={isSelected}
+                        onChange={() => {
+                          setFormData((prev) => {
+                            const exists = prev.artworkSurfaces.includes(surface);
+                            const next = exists
+                              ? prev.artworkSurfaces.filter((s) => s !== surface)
+                              : [...prev.artworkSurfaces, surface];
+                            return { ...prev, artworkSurfaces: next };
+                          });
+                        }}
+                        className="accent-[#B99A5B]"
+                      />
+                      <span>{surface}</span>
+                    </label>
+                  );
+                })}
               </div>
               <span className="text-[10px] text-[#6F6A60] dark:text-[#A8A196] mt-1 block">
-                Choose primary surface: Paper or Canvas
+                Select Paper, Canvas, or both surfaces you work on.
               </span>
             </div>
           </div>
@@ -474,7 +494,7 @@ export default function PortraitArtistRegistrationForm({ onSubmitted }: { onSubm
                 type="number"
                 required
                 min="0"
-                step="50"
+                step="1"
                 placeholder="800"
                 value={formData.extraHeadCharge}
                 onChange={(e) => setFormData({ ...formData, extraHeadCharge: e.target.value })}

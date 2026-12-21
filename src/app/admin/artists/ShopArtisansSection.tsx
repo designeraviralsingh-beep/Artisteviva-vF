@@ -84,12 +84,12 @@ export default function ShopArtisansSection({
   // Shop-seller applications for linking dropdown/badges
   const shopApplications = React.useMemo(
     () =>
-      applications.filter(
-        (app) =>
-          app.applicationType === 'shop_seller' ||
-          Boolean(app.formData?.productTitle) ||
-          Boolean(app.formData?.artStyleName)
-      ),
+      applications.filter((app) => {
+        const type = app.applicationType || app.application_type;
+        if (type === 'shop_seller') return true;
+        if (type === 'portrait_artist') return false;
+        return Boolean(app.formData?.productTitle) || Boolean(app.formData?.artStyleName);
+      }),
     [applications]
   );
 
@@ -99,6 +99,8 @@ export default function ShopArtisansSection({
 
     const existingLinked = artisans.find((a) => a.applicationId === pendingApplication.id);
     if (existingLinked) {
+      setStatusFilter('all');
+      setSearchQuery('');
       setActiveSubTab('artisans');
       setEditingArtisan(existingLinked);
       setArtisanModalOpen(true);
@@ -164,6 +166,8 @@ export default function ShopArtisansSection({
     };
 
     setPendingProductDraft(productDraft);
+    setStatusFilter('all');
+    setSearchQuery('');
     setActiveSubTab('artisans');
     setEditingArtisan(artisanPrefill);
     setArtisanModalOpen(true);
@@ -175,6 +179,8 @@ export default function ShopArtisansSection({
     if (!initialEditArtisanId) return;
     const target = artisans.find((a) => a.id === initialEditArtisanId);
     if (target) {
+      setStatusFilter('all');
+      setSearchQuery('');
       setActiveSubTab('artisans');
       setEditingArtisan(target);
       setArtisanModalOpen(true);
@@ -261,12 +267,17 @@ export default function ShopArtisansSection({
           onArtisansChange?.(next);
           return next;
         });
+        setStatusFilter('all');
+        setSearchQuery('');
       } else {
         setArtisans((prev) => {
           const next = prev.map((a) => (a.id === data.artisan.id ? data.artisan : a));
           onArtisansChange?.(next);
           return next;
         });
+        if (statusFilter !== 'all' && data.artisan.status !== statusFilter) {
+          setStatusFilter('all');
+        }
       }
 
       setArtisanModalOpen(false);
@@ -356,6 +367,8 @@ export default function ShopArtisansSection({
           onProductsChange?.(next);
           return next;
         });
+        setStatusFilter('all');
+        setSearchQuery('');
         showBanner('success', `Product "${data.product.title}" created successfully.`);
       } else {
         setProducts((prev) => {
@@ -363,6 +376,9 @@ export default function ShopArtisansSection({
           onProductsChange?.(next);
           return next;
         });
+        if (statusFilter !== 'all' && data.product.status !== statusFilter) {
+          setStatusFilter('all');
+        }
         showBanner('success', `Product "${data.product.title}" updated successfully.`);
       }
 

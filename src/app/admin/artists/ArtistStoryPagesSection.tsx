@@ -68,6 +68,14 @@ export default function ArtistStoryPagesSection({
 
   const selectedArtist = artists.find((a) => a.id === selectedId) || artists[0];
 
+  // Keep selected artist & form synced when artists list updates (e.g., newly created profiles)
+  React.useEffect(() => {
+    if (!selectedId && artists[0]?.id) {
+      setSelectedId(artists[0].id);
+      setFormData(getArtistFormData(artists[0]));
+    }
+  }, [artists, selectedId]);
+
   // Form State
   const [formData, setFormData] = useState<{
     name: string;

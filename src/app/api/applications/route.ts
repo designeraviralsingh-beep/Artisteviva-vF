@@ -76,6 +76,36 @@ export async function POST(req: Request) {
         ? 'shop_seller'
         : 'portrait_artist';
 
+    const rawFormData =
+      (data.formData && typeof data.formData === 'object' ? data.formData : null) ||
+      (data.form_data && typeof data.form_data === 'object' ? data.form_data : null);
+
+    let normalizedFormData: Record<string, any> | null = rawFormData ? { ...rawFormData } : null;
+    if (applicationType === 'portrait_artist') {
+      const baseFd = normalizedFormData ? { ...normalizedFormData } : {};
+      const rawSurfaces =
+        (Array.isArray(baseFd.surfaces) && baseFd.surfaces.length > 0 ? baseFd.surfaces : null) ??
+        baseFd.artworkSurfaces ??
+        (Array.isArray(data.surfaces) && data.surfaces.length > 0 ? data.surfaces : null) ??
+        data.artworkSurfaces;
+
+      const parsedSurfaces: string[] = Array.isArray(rawSurfaces)
+        ? rawSurfaces.map((s: unknown) => sanitizePlainText(s, 40)).filter(Boolean)
+        : typeof rawSurfaces === 'string' && rawSurfaces.trim()
+        ? rawSurfaces
+            .split(',')
+            .map((s: string) => sanitizePlainText(s, 40))
+            .filter(Boolean)
+        : [];
+
+      if (parsedSurfaces.length > 0) {
+        const uniqueSurfaces = Array.from(new Set(parsedSurfaces));
+        baseFd.surfaces = uniqueSurfaces;
+        baseFd.artworkSurfaces = uniqueSurfaces.join(', ');
+      }
+      normalizedFormData = Object.keys(baseFd).length > 0 ? baseFd : normalizedFormData;
+    }
+
     const application = createApplication({
       name,
       email,
@@ -88,7 +118,7 @@ export async function POST(req: Request) {
       about,
       sampleImages,
       applicationType,
-      formData: data.formData || data.form_data || null,
+      formData: normalizedFormData,
     });
 
     try {

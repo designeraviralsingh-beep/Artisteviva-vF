@@ -30,6 +30,8 @@ import {
   BookOpen,
   RefreshCw,
   CreditCard,
+  Link2,
+  Layers,
 } from 'lucide-react';
 import InquiriesSection from './InquiriesSection';
 import ContactSettingsSection from './ContactSettingsSection';
@@ -46,6 +48,53 @@ import ProjectRequestsSection from './ProjectRequestsSection';
 import SimilarPieceRequestsSection from './SimilarPieceRequestsSection';
 import type { CustomerReview, ProjectRequest } from '@/lib/db';
 import { emitLiveSync, subscribeLiveSync } from '@/lib/liveSync';
+
+function slugifyArtistValue(val: string): string {
+  return String(val || '')
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function normalizeSurfacesList(raw: unknown, fallback: string[] = []): string[] {
+  const list = Array.isArray(raw)
+    ? raw.map((s) => String(s || '').trim()).filter(Boolean)
+    : typeof raw === 'string' && raw.trim()
+    ? raw
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean)
+    : [];
+  const unique = Array.from(new Set(list));
+  return unique.length > 0 ? unique : fallback;
+}
+
+function resolveAppSurfaces(formData: any, fallback: string[] = []): string[] {
+  const fromSurfaces = normalizeSurfacesList(formData?.surfaces);
+  if (fromSurfaces.length > 0) return fromSurfaces;
+  const fromArtworkSurfaces = normalizeSurfacesList(formData?.artworkSurfaces);
+  if (fromArtworkSurfaces.length > 0) return fromArtworkSurfaces;
+  return fallback;
+}
+
+function extractLowestStartingPrice(sizesAndRates: unknown, fallback = 2000): number {
+  if (typeof sizesAndRates !== 'string' || !sizesAndRates.trim()) return fallback;
+  const prices: number[] = [];
+  for (const rawLine of sizesAndRates.split('\n')) {
+    const line = rawLine.trim();
+    if (!line) continue;
+    const sepMatch = line.match(/[–\-:](.+)$/);
+    const segment = sepMatch ? sepMatch[1] : line;
+    const rupeeMatch = segment.match(/₹\s*([\d,]+)/);
+    const numMatch = rupeeMatch || segment.match(/([\d,]{3,})/);
+    if (numMatch) {
+      const parsed = Number(numMatch[1].replace(/,/g, ''));
+      if (Number.isFinite(parsed) && parsed > 0) prices.push(parsed);
+    }
+  }
+  return prices.length > 0 ? Math.min(...prices) : fallback;
+}
 
 interface Props {
   ownerEmail: string;
@@ -163,7 +212,13 @@ export default function AdminArtistsManager({
     try {
       const targetTab = tab || activeTab;
       if (targetTab === 'portrait_applications') {
-        await refreshApplications();
+        const [, artistsRes] = await Promise.all([
+          refreshApplications(),
+          fetch('/api/admin/artists', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+        ]);
+        if (artistsRes && Array.isArray(artistsRes.artists)) {
+          setArtists(artistsRes.artists);
+        }
       } else if (targetTab === 'shop_applications') {
         const [, artRes, prodRes] = await Promise.all([
           refreshApplications(),
@@ -212,10 +267,12 @@ export default function AdminArtistsManager({
           setReviews(data.reviews);
         }
       } else if (targetTab === 'profiles' || targetTab === 'artist_stories') {
-        const res = await fetch('/api/admin/artists', { cache: 'no-store' });
-        const data = await res.json();
-        if (res.ok && Array.isArray(data.artists)) {
-          setArtists(data.artists);
+        const [res] = await Promise.all([
+          fetch('/api/admin/artists', { cache: 'no-store' }).then((r) => r.json()).catch(() => null),
+          refreshApplications(),
+        ]);
+        if (res && Array.isArray(res.artists)) {
+          setArtists(res.artists);
         }
       } else if (targetTab === 'shop_artisans') {
         const [artRes, prodRes] = await Promise.all([
@@ -248,7 +305,9 @@ export default function AdminArtistsManager({
   // Separate artist applications vs artisan applications
   const isShopApp = (app: any) => {
     const type = app.applicationType || app.application_type;
-    return type === 'shop_seller' || Boolean(app.formData?.productTitle) || Boolean(app.formData?.artStyleName);
+    if (type === 'shop_seller') return true;
+    if (type === 'portrait_artist') return false;
+    return Boolean(app.formData?.productTitle) || Boolean(app.formData?.artStyleName);
   };
 
   const portraitApps = applications.filter((app) => !isShopApp(app));
@@ -267,8 +326,29 @@ export default function AdminArtistsManager({
     }
   };
 
-  const [statusFilter, setStatusFilter] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  // Independent filter states for Applications vs Artist Profiles so filtering one never hides the other
+  const [appStatusFilter, setAppStatusFilter] = useState<string>('all');
+  const [appSurfaceFilter, setAppSurfaceFilter] = useState<string>('all');
+  const [appSearchQuery, setAppSearchQuery] = useState<string>('');
+  const [profileStatusFilter, setProfileStatusFilter] = useState<string>('all');
+  const [profileSurfaceFilter, setProfileSurfaceFilter] = useState<string>('all');
+  const [profileSearchQuery, setProfileSearchQuery] = useState<string>('');
+
+  const statusFilter = activeTab === 'portrait_applications' ? appStatusFilter : profileStatusFilter;
+  const setStatusFilter = (val: string) => {
+    if (activeTab === 'portrait_applications') setAppStatusFilter(val);
+    else if (activeTab === 'profiles') setProfileStatusFilter(val);
+  };
+  const surfaceFilter = activeTab === 'portrait_applications' ? appSurfaceFilter : profileSurfaceFilter;
+  const setSurfaceFilter = (val: string) => {
+    if (activeTab === 'portrait_applications') setAppSurfaceFilter(val);
+    else if (activeTab === 'profiles') setProfileSurfaceFilter(val);
+  };
+  const searchQuery = activeTab === 'portrait_applications' ? appSearchQuery : profileSearchQuery;
+  const setSearchQuery = (val: string) => {
+    if (activeTab === 'portrait_applications') setAppSearchQuery(val);
+    else if (activeTab === 'profiles') setProfileSearchQuery(val);
+  };
 
   // Application Review Modal
   const [selectedApp, setSelectedApp] = useState<any | null>(null);
@@ -393,28 +473,37 @@ export default function AdminArtistsManager({
     setActionLoading(true);
     try {
       const isNew = !formData.id || formData.isNewFromApp;
+      const { isNewFromApp: _ignoreNewFlag, ...payload } = formData;
       const url = isNew ? '/api/admin/artists' : `/api/admin/artists/${formData.id}`;
       const method = isNew ? 'POST' : 'PUT';
 
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error);
 
       if (isNew) {
-        setArtists((prev) => [data.artist, ...prev]);
+        setArtists((prev) => [data.artist, ...prev.filter((a) => a.id !== data.artist.id)]);
+        // Ensure the newly created profile is never hidden by leftover filters/search
+        setProfileStatusFilter('all');
+        setProfileSurfaceFilter('all');
+        setProfileSearchQuery('');
+        setActiveTab('profiles');
         showBanner('success', `New artist "${data.artist.name}" created (${data.artist.status}).`);
       } else {
         setArtists((prev) => prev.map((a) => (a.id === data.artist.id ? data.artist : a)));
+        if (profileStatusFilter !== 'all' && data.artist.status !== profileStatusFilter) {
+          setProfileStatusFilter('all');
+        }
         showBanner('success', `Artist "${data.artist.name}" updated successfully.`);
       }
 
       setEditorOpen(false);
       setEditingArtist(null);
-      emitLiveSync(['artists']);
+      emitLiveSync(['artists', 'homepage']);
     } catch (err: any) {
       showBanner('error', err.message || 'Failed to save artist profile');
     } finally {
@@ -423,9 +512,22 @@ export default function AdminArtistsManager({
   };
 
   const handleOpenCreateFromApplication = (app: any) => {
+    setProfileStatusFilter('all');
+    setProfileSurfaceFilter('all');
+    setProfileSearchQuery('');
+
+    const existingLinked = artists.find((a) => a.applicationId === app.id);
+    if (existingLinked) {
+      setEditingArtist(existingLinked);
+      setActiveTab('profiles');
+      setEditorOpen(true);
+      showBanner('success', `Opened existing linked artist profile for "${existingLinked.name}".`);
+      return;
+    }
+
     const cityParts = (app.city || '').split(',');
-    const city = cityParts[0]?.trim() || '';
-    const state = cityParts[1]?.trim() || '';
+    const city = (app.formData?.city || cityParts[0] || '').trim();
+    const state = (app.formData?.state || cityParts[1] || '').trim();
 
     const avatar =
       app.formData?.avatar ||
@@ -443,18 +545,17 @@ export default function AdminArtistsManager({
       ? app.sampleImages.filter(Boolean).slice(0, 4)
       : [];
 
-    const rawAppSurfaces = app.formData?.surfaces ?? app.formData?.artworkSurfaces;
-    const normalizedAppSurfaces = Array.isArray(rawAppSurfaces)
-      ? rawAppSurfaces.filter(Boolean)
-      : typeof rawAppSurfaces === 'string' && rawAppSurfaces.trim()
-      ? rawAppSurfaces.split(',').map((s: string) => s.trim()).filter(Boolean)
-      : ['Paper', 'Canvas'];
+    const normalizedAppSurfaces = resolveAppSurfaces(app.formData, ['Paper', 'Canvas']);
     const appArtStyle = app.formData?.artStyle || app.formData?.preferredStyle;
+    const derivedStartingPrice = extractLowestStartingPrice(
+      app.formData?.sizesAndRates,
+      Number(app.formData?.startingPrice) || 2000
+    );
 
     setEditingArtist({
       isNewFromApp: true,
       name: app.name,
-      slug: app.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''),
+      slug: slugifyArtistValue(app.name),
       avatar,
       coverImage,
       cardPhotos,
@@ -464,7 +565,7 @@ export default function AdminArtistsManager({
       verified: true,
       rating: 0,
       reviewsCount: 0,
-      startingPrice: 2000,
+      startingPrice: derivedStartingPrice,
       extraHeadCharge: Number(app.formData?.extraHeadCharge) || 0,
       turnaroundDays: Number(app.formData?.turnaroundDays) || 7,
       acceptsCommissions: true,
@@ -483,7 +584,7 @@ export default function AdminArtistsManager({
         : ['Charcoal & Graphite'],
       styles: ['Realistic', 'Contemporary'],
       portraitTypes: ['Custom Portrait', 'Self Portrait'],
-      bestFor: `Handcrafted ${app.formData?.artStyle || 'portraiture'} and personalized creations`,
+      bestFor: `Handcrafted ${appArtStyle || 'portraiture'} and personalized creations`,
       bio: app.about || '',
       portfolio: (app.sampleImages || []).map((img: string, i: number) => ({
         id: i + 1,
@@ -494,7 +595,7 @@ export default function AdminArtistsManager({
         instagram: app.instagram || '',
         website: app.portfolioLink || '',
       },
-      status: 'draft',
+      status: 'published',
       isFeatured: false,
       applicationId: app.id,
     });
@@ -504,26 +605,38 @@ export default function AdminArtistsManager({
 
   // Filtered Artists
   const filteredArtists = artists.filter((artist) => {
-    if (statusFilter !== 'all' && artist.status !== statusFilter) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
-      const matchName = artist.name.toLowerCase().includes(q);
+    if (profileStatusFilter !== 'all' && artist.status !== profileStatusFilter) return false;
+    const artistSurfaces = normalizeSurfacesList(artist.artworkSurfaces);
+    if (profileSurfaceFilter !== 'all') {
+      const needle = profileSurfaceFilter.toLowerCase();
+      if (!artistSurfaces.some((s) => s.toLowerCase() === needle)) return false;
+    }
+    if (profileSearchQuery.trim()) {
+      const q = profileSearchQuery.toLowerCase();
+      const matchName = (artist.name || '').toLowerCase().includes(q);
       const matchCity = (artist.city || '').toLowerCase().includes(q);
       const matchMedium = artist.mediums?.some((m: string) => m.toLowerCase().includes(q));
-      if (!matchName && !matchCity && !matchMedium) return false;
+      const matchSurface = artistSurfaces.some((s) => s.toLowerCase().includes(q));
+      if (!matchName && !matchCity && !matchMedium && !matchSurface) return false;
     }
     return true;
   });
 
   // Filtered Portrait Applications
   const filteredPortraitApplications = portraitApps.filter((app) => {
-    if (statusFilter !== 'all' && app.status !== statusFilter) return false;
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase();
+    if (appStatusFilter !== 'all' && app.status !== appStatusFilter) return false;
+    const appSurfaces = resolveAppSurfaces(app.formData);
+    if (appSurfaceFilter !== 'all') {
+      const needle = appSurfaceFilter.toLowerCase();
+      if (!appSurfaces.some((s) => s.toLowerCase() === needle)) return false;
+    }
+    if (appSearchQuery.trim()) {
+      const q = appSearchQuery.toLowerCase();
       const matchName = (app.name || '').toLowerCase().includes(q);
       const matchEmail = (app.email || '').toLowerCase().includes(q);
       const matchCity = (app.city || '').toLowerCase().includes(q);
-      if (!matchName && !matchEmail && !matchCity) return false;
+      const matchSurface = appSurfaces.some((s) => s.toLowerCase().includes(q));
+      if (!matchName && !matchEmail && !matchCity && !matchSurface) return false;
     }
     return true;
   });
@@ -687,7 +800,8 @@ export default function AdminArtistsManager({
             <button
               onClick={() => {
                 setActiveTab('portrait_applications');
-                setStatusFilter('all');
+                setAppStatusFilter('all');
+                setAppSurfaceFilter('all');
               }}
               className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'portrait_applications'
@@ -714,7 +828,8 @@ export default function AdminArtistsManager({
             <button
               onClick={() => {
                 setActiveTab('profiles');
-                setStatusFilter('all');
+                setProfileStatusFilter('all');
+                setProfileSurfaceFilter('all');
               }}
               className={`px-4 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-sm transition-all flex items-center gap-2 cursor-pointer ${
                 activeTab === 'profiles'
@@ -936,41 +1051,62 @@ export default function AdminArtistsManager({
 
         {/* Filter & Search Bar for Portrait Applications & Profiles */}
         {(activeTab === 'portrait_applications' || activeTab === 'profiles') && (
-          <div className="bg-[#FFFFFF] border border-[#E8E1D4] p-4 rounded-sm flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase tracking-wider text-[#6F6A60] mr-1 font-semibold">
-                Filter:
-              </span>
+          <div className="bg-[#FFFFFF] border border-[#E8E1D4] p-4 rounded-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4 shadow-xs">
+            <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="text-[11px] uppercase tracking-wider text-[#6F6A60] mr-1 font-semibold">
+                  Filter:
+                </span>
 
-              {activeTab === 'portrait_applications' ? (
-                ['all', 'pending', 'approved', 'rejected'].map((status) => (
+                {activeTab === 'portrait_applications' ? (
+                  ['all', 'pending', 'approved', 'rejected'].map((status) => (
+                    <button
+                      key={status}
+                      onClick={() => setStatusFilter(status)}
+                      className={`px-3 py-1.5 rounded-sm text-xs capitalize transition-colors cursor-pointer ${
+                        statusFilter === status
+                          ? 'bg-[#B99A5B] text-[#171717] font-semibold'
+                          : 'bg-[#FAF8F2] text-[#6F6A60] hover:text-[#171717] border border-[#E8E1D4]'
+                      }`}
+                    >
+                      {status}
+                    </button>
+                  ))
+                ) : (
+                  ['all', 'published', 'draft', 'unpublished', 'archived'].map((status) => (
+                    <button
+                      key={status}
+                      onClick={() => setStatusFilter(status)}
+                      className={`px-3 py-1.5 rounded-sm text-xs capitalize transition-colors cursor-pointer ${
+                        statusFilter === status
+                          ? 'bg-[#B99A5B] text-[#171717] font-semibold'
+                          : 'bg-[#FAF8F2] text-[#6F6A60] hover:text-[#171717] border border-[#E8E1D4]'
+                      }`}
+                    >
+                      {status}
+                    </button>
+                  ))
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] uppercase tracking-wider text-[#6F6A60] mr-1 font-semibold">
+                  Surface:
+                </span>
+                {['all', 'Paper', 'Canvas'].map((surface) => (
                   <button
-                    key={status}
-                    onClick={() => setStatusFilter(status)}
-                    className={`px-3 py-1.5 rounded-sm text-xs capitalize transition-colors cursor-pointer ${
-                      statusFilter === status
-                        ? 'bg-[#B99A5B] text-[#171717] font-semibold'
+                    key={surface}
+                    onClick={() => setSurfaceFilter(surface)}
+                    className={`px-2.5 py-1 rounded-sm text-xs capitalize transition-colors cursor-pointer ${
+                      surfaceFilter === surface
+                        ? 'bg-[#171717] text-[#FAF8F2] font-semibold'
                         : 'bg-[#FAF8F2] text-[#6F6A60] hover:text-[#171717] border border-[#E8E1D4]'
                     }`}
                   >
-                    {status}
+                    {surface === 'all' ? 'All Surfaces' : surface}
                   </button>
-                ))
-              ) : (
-                ['all', 'published', 'draft', 'unpublished', 'archived'].map((status) => (
-                  <button
-                    key={status}
-                    onClick={() => setStatusFilter(status)}
-                    className={`px-3 py-1.5 rounded-sm text-xs capitalize transition-colors cursor-pointer ${
-                      statusFilter === status
-                        ? 'bg-[#B99A5B] text-[#171717] font-semibold'
-                        : 'bg-[#FAF8F2] text-[#6F6A60] hover:text-[#171717] border border-[#E8E1D4]'
-                    }`}
-                  >
-                    {status}
-                  </button>
-                ))
-              )}
+                ))}
+              </div>
             </div>
 
             <div className="flex items-center gap-2">
@@ -980,8 +1116,8 @@ export default function AdminArtistsManager({
                   type="text"
                   placeholder={
                     activeTab === 'portrait_applications'
-                      ? 'Search applicant name, email...'
-                      : 'Search artist name, city, style...'
+                      ? 'Search name, email, paper/canvas...'
+                      : 'Search artist, city, style, surface...'
                   }
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
@@ -1022,7 +1158,8 @@ export default function AdminArtistsManager({
                   const formData = app.formData || {};
                   const cover = formData.coverPhoto || formData.coverPhotoUrl || app.sampleImages?.[1] || app.sampleImages?.[0];
                   const avatar = formData.avatar || formData.avatarUrl || app.sampleImages?.[0];
-                  const surfaceDisplay = formData.surfaces ?? formData.artworkSurfaces;
+                  const appSurfaces = resolveAppSurfaces(formData);
+                  const linkedArtist = artists.find((a) => a.applicationId === app.id);
 
                   return (
                     <div
@@ -1038,8 +1175,14 @@ export default function AdminArtistsManager({
                         )}
                         <div className="absolute inset-0 bg-gradient-to-t from-[#171717]/80 via-transparent to-transparent" />
 
-                        {/* Status badge */}
-                        <div className="absolute top-2.5 right-2.5">
+                        {/* Status & Linked Profile badges */}
+                        <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                          {linkedArtist && (
+                            <span className="px-2 py-0.5 text-[10px] uppercase tracking-wider font-semibold rounded-sm border bg-[#FAF8F2] text-[#8C6D2B] border-[#B99A5B]/60 flex items-center gap-1">
+                              <Link2 className="w-2.5 h-2.5" />
+                              <span>Profile ({linkedArtist.status})</span>
+                            </span>
+                          )}
                           <span
                             className={`px-2.5 py-0.5 text-[10px] uppercase tracking-wider font-semibold rounded-sm border ${
                               app.status === 'pending'
@@ -1076,13 +1219,44 @@ export default function AdminArtistsManager({
                             </div>
                           </div>
 
+                          {linkedArtist && (
+                            <div className="mt-2.5 px-2.5 py-1.5 bg-emerald-50/80 border border-emerald-200 rounded-sm flex items-center justify-between text-[11px] text-emerald-900">
+                              <span className="truncate font-medium">
+                                Profile: <strong>{linkedArtist.name}</strong> ({linkedArtist.status})
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setProfileStatusFilter('all');
+                                  setProfileSurfaceFilter('all');
+                                  setProfileSearchQuery('');
+                                  setEditingArtist(linkedArtist);
+                                  setActiveTab('profiles');
+                                  setEditorOpen(true);
+                                }}
+                                className="text-[10px] uppercase tracking-wider font-bold text-emerald-800 hover:underline shrink-0 ml-2 cursor-pointer"
+                              >
+                                Edit Profile
+                              </button>
+                            </div>
+                          )}
+
                           <div className="mt-3 flex flex-wrap gap-1">
                             <span className="text-[10px] bg-[#FAF8F2] text-[#171717] border border-[#E8E1D4] px-2 py-0.5 rounded-sm font-semibold">
                               Style: {formData.artStyle || formData.preferredStyle || app.artForms?.[0] || 'Handmade'}
                             </span>
-                            {surfaceDisplay && (
+                            {appSurfaces.length > 0 ? (
+                              appSurfaces.map((surface) => (
+                                <span
+                                  key={surface}
+                                  className="text-[10px] bg-[#FAF6EE] text-[#8C6D2B] border border-[#B99A5B]/40 px-2 py-0.5 rounded-sm font-semibold"
+                                >
+                                  {surface}
+                                </span>
+                              ))
+                            ) : (
                               <span className="text-[10px] bg-[#FAF8F2] text-[#6F6A60] border border-[#E8E1D4] px-2 py-0.5 rounded-sm">
-                                Surfaces: {Array.isArray(surfaceDisplay) ? surfaceDisplay.join(', ') : surfaceDisplay}
+                                Surfaces: Not specified
                               </span>
                             )}
                           </div>
@@ -1098,17 +1272,28 @@ export default function AdminArtistsManager({
                           </p>
                         </div>
 
-                        <div className="pt-3 border-t border-[#E8E1D4] flex items-center justify-between">
+                        <div className="pt-3 border-t border-[#E8E1D4] flex items-center justify-between gap-2">
                           <span className="text-[10px] text-[#6F6A60] font-mono">
                             {app.sampleImages?.length || 0} Photos Submitted
                           </span>
 
-                          <button
-                            onClick={() => setSelectedApp(app)}
-                            className="px-3.5 py-1.5 bg-[#FAF8F2] hover:bg-[#B99A5B] hover:text-[#171717] text-[#171717] text-xs font-semibold uppercase tracking-wider border border-[#E8E1D4] rounded-sm transition-colors cursor-pointer"
-                          >
-                            Review Dossier
-                          </button>
+                          <div className="flex items-center gap-1.5">
+                            {app.status === 'approved' && !linkedArtist && (
+                              <button
+                                type="button"
+                                onClick={() => handleOpenCreateFromApplication(app)}
+                                className="px-2.5 py-1.5 bg-[#171717] hover:bg-[#2A2A2A] text-[#FAF8F2] text-[10px] font-bold uppercase tracking-wider rounded-sm transition-colors cursor-pointer"
+                              >
+                                Create Profile
+                              </button>
+                            )}
+                            <button
+                              onClick={() => setSelectedApp(app)}
+                              className="px-3.5 py-1.5 bg-[#FAF8F2] hover:bg-[#B99A5B] hover:text-[#171717] text-[#171717] text-xs font-semibold uppercase tracking-wider border border-[#E8E1D4] rounded-sm transition-colors cursor-pointer"
+                            >
+                              Review Dossier
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </div>
@@ -1237,6 +1422,14 @@ export default function AdminArtistsManager({
                               className="text-[10px] bg-[#FAF8F2] text-[#6F6A60] px-2 py-0.5 rounded-sm border border-[#E8E1D4]"
                             >
                               {m}
+                            </span>
+                          ))}
+                          {normalizeSurfacesList(artist.artworkSurfaces).map((surface) => (
+                            <span
+                              key={surface}
+                              className="text-[10px] bg-[#FAF6EE] text-[#8C6D2B] px-2 py-0.5 rounded-sm border border-[#B99A5B]/40 font-semibold"
+                            >
+                              {surface}
                             </span>
                           ))}
                         </div>
@@ -1582,14 +1775,22 @@ export default function AdminArtistsManager({
                   </div>
                   <div>
                     <span className="text-[10px] text-[#6F6A60] uppercase block">Artwork Surfaces</span>
-                    <span className="text-[#171717] font-medium">
+                    <div className="flex flex-wrap gap-1 mt-0.5">
                       {(() => {
-                        const raw = selectedApp.formData?.surfaces ?? selectedApp.formData?.artworkSurfaces;
-                        if (Array.isArray(raw) && raw.length > 0) return raw.join(', ');
-                        if (typeof raw === 'string' && raw.trim()) return raw;
-                        return 'Not specified';
+                        const surfaces = resolveAppSurfaces(selectedApp.formData);
+                        if (surfaces.length === 0) {
+                          return <span className="text-[#6F6A60]">Not specified</span>;
+                        }
+                        return surfaces.map((s) => (
+                          <span
+                            key={s}
+                            className="px-2 py-0.5 bg-[#FFFFFF] border border-[#B99A5B]/50 text-[#8C6D2B] font-semibold rounded-sm text-[11px]"
+                          >
+                            {s}
+                          </span>
+                        ));
                       })()}
-                    </span>
+                    </div>
                   </div>
                   <div>
                     <span className="text-[10px] text-[#6F6A60] uppercase block">Turnaround Time</span>
@@ -1710,30 +1911,83 @@ export default function AdminArtistsManager({
 
             {/* Decision Controls */}
             <div className="pt-4 border-t border-[#E8E1D4] flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs text-[#6F6A60]">
-                Status: <strong className="uppercase text-[#171717]">{selectedApp.status}</strong>
-              </span>
+              {(() => {
+                const linkedArtist = artists.find((a) => a.applicationId === selectedApp.id);
+                return (
+                  <>
+                    <div className="text-xs text-[#6F6A60] flex flex-wrap items-center gap-2">
+                      <span>
+                        Status: <strong className="uppercase text-[#171717]">{selectedApp.status}</strong>
+                      </span>
+                      {linkedArtist && (
+                        <span className="px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-sm text-[11px] font-medium flex items-center gap-1">
+                          <Link2 className="w-3 h-3" />
+                          <span>
+                            Linked to <strong>{linkedArtist.name}</strong> ({linkedArtist.status})
+                          </span>
+                        </span>
+                      )}
+                    </div>
 
-              <div className="flex items-center gap-3 w-full sm:w-auto">
-                {selectedApp.status !== 'rejected' && (
-                  <button
-                    onClick={() => setAppRejectModalOpen(true)}
-                    disabled={actionLoading}
-                    className="flex-1 sm:flex-none px-4 py-2 border border-red-300 text-red-700 hover:bg-red-50 text-xs uppercase tracking-wider rounded-sm transition-colors font-semibold cursor-pointer"
-                  >
-                    Reject
-                  </button>
-                )}
+                    <div className="flex flex-wrap items-center gap-3 w-full sm:w-auto justify-end">
+                      {selectedApp.status !== 'rejected' && (
+                        <button
+                          onClick={() => setAppRejectModalOpen(true)}
+                          disabled={actionLoading}
+                          className="flex-1 sm:flex-none px-4 py-2 border border-red-300 text-red-700 hover:bg-red-50 text-xs uppercase tracking-wider rounded-sm transition-colors font-semibold cursor-pointer"
+                        >
+                          Reject
+                        </button>
+                      )}
 
-                <button
-                  onClick={() => handleApprovePortraitApp(selectedApp)}
-                  disabled={actionLoading}
-                  className="flex-1 sm:flex-none px-6 py-2 bg-[#B99A5B] hover:bg-[#A8894A] text-[#171717] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <Check className="w-4 h-4" />
-                  <span>Approve &amp; Setup Profile</span>
-                </button>
-              </div>
+                      {selectedApp.status !== 'approved' && (
+                        <button
+                          onClick={() => handleApprovePortraitApp(selectedApp)}
+                          disabled={actionLoading}
+                          className="flex-1 sm:flex-none px-6 py-2 bg-[#B99A5B] hover:bg-[#A8894A] text-[#171717] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors shadow-sm flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Check className="w-4 h-4" />
+                          <span>Approve &amp; Setup Profile</span>
+                        </button>
+                      )}
+
+                      {selectedApp.status === 'approved' && linkedArtist && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setSelectedApp(null);
+                            setProfileStatusFilter('all');
+                            setProfileSurfaceFilter('all');
+                            setProfileSearchQuery('');
+                            setEditingArtist(linkedArtist);
+                            setActiveTab('profiles');
+                            setEditorOpen(true);
+                          }}
+                          className="flex-1 sm:flex-none px-6 py-2 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold uppercase tracking-wider rounded-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Link2 className="w-4 h-4" />
+                          <span>Open Linked Profile</span>
+                        </button>
+                      )}
+
+                      {selectedApp.status === 'approved' && !linkedArtist && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const appCopy = selectedApp;
+                            setSelectedApp(null);
+                            handleOpenCreateFromApplication(appCopy);
+                          }}
+                          className="flex-1 sm:flex-none px-6 py-2 bg-[#171717] hover:bg-[#2A2A2A] text-[#FAF8F2] text-xs font-bold uppercase tracking-wider rounded-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                        >
+                          <Sparkles className="w-4 h-4 text-[#B99A5B]" />
+                          <span>Create Artist Profile</span>
+                        </button>
+                      )}
+                    </div>
+                  </>
+                );
+              })()}
             </div>
           </div>
         </div>
@@ -1778,6 +2032,8 @@ export default function AdminArtistsManager({
       {editorOpen && (
         <ArtistProfileEditorModal
           artist={editingArtist}
+          applications={portraitApps}
+          existingArtists={artists}
           onClose={() => {
             setEditorOpen(false);
             setEditingArtist(null);
@@ -1800,19 +2056,24 @@ export default function AdminArtistsManager({
 // ==========================================
 function ArtistProfileEditorModal({
   artist,
+  applications = [],
+  existingArtists = [],
   onClose,
   onSave,
   isLoading,
 }: {
   artist: any | null;
+  applications?: any[];
+  existingArtists?: any[];
   onClose: () => void;
   onSave: (data: any) => void;
   isLoading: boolean;
 }) {
+  const [slugManuallyEdited, setSlugManuallyEdited] = useState(Boolean(artist?.id && artist?.slug));
   const [formData, setFormData] = useState({
     id: artist?.id || '',
     name: artist?.name || '',
-    slug: artist?.slug || '',
+    slug: artist?.slug || (artist?.name ? slugifyArtistValue(artist.name) : ''),
     avatar:
       artist?.avatar ||
       'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
@@ -1822,8 +2083,12 @@ function ArtistProfileEditorModal({
     city: artist?.city || '',
     state: artist?.state || '',
     badge: artist?.badge || 'Verified Artist',
-    startingPrice: artist?.startingPrice || 2000,
-    extraHeadCharge: artist?.extraHeadCharge !== undefined && artist?.extraHeadCharge !== null ? Number(artist.extraHeadCharge) : 0,
+    startingPrice: String(artist?.startingPrice ?? 2000),
+    extraHeadCharge: String(
+      artist?.extraHeadCharge !== undefined && artist?.extraHeadCharge !== null
+        ? Number(artist.extraHeadCharge)
+        : 0
+    ),
     turnaroundDays: artist?.turnaroundDays || 7,
     acceptsCommissions: artist?.acceptsCommissions !== false,
     availableForCommissions: artist?.availableForCommissions !== false,
@@ -1832,13 +2097,18 @@ function ArtistProfileEditorModal({
     isDigital: Boolean(artist?.isDigital),
     bestFor: artist?.bestFor || '',
     bio: artist?.bio || '',
-    mediums: artist?.mediums?.join(', ') || 'Charcoal, Pencil',
-    styles: artist?.styles?.join(', ') || 'Realistic, Contemporary',
-    portraitTypes: artist?.portraitTypes?.join(', ') || 'Custom Portrait',
+    mediums: Array.isArray(artist?.mediums) ? artist.mediums.join(', ') : (artist?.mediums || 'Charcoal, Pencil'),
+    styles: Array.isArray(artist?.styles) ? artist.styles.join(', ') : (artist?.styles || 'Realistic, Contemporary'),
+    portraitTypes: Array.isArray(artist?.portraitTypes)
+      ? artist.portraitTypes.join(', ')
+      : (artist?.portraitTypes || 'Custom Portrait'),
     sizesAndRates:
       artist?.sizesAndRates ||
       'A4 (8" × 10") – ₹1,500\nA3 (12" × 16") – ₹2,500\nA2 (16" × 20") – ₹3,800',
-    artworkSurfaces: artist?.artworkSurfaces || ['Paper', 'Canvas'],
+    artworkSurfaces: normalizeSurfacesList(
+      artist?.artworkSurfaces ?? artist?.surfaces,
+      artist ? [] : ['Paper', 'Canvas']
+    ),
     status: artist?.status || 'published',
     isFeatured: Boolean(artist?.isFeatured),
     instagram: artist?.socialLinks?.instagram || '',
@@ -1862,9 +2132,22 @@ function ArtistProfileEditorModal({
         image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80',
       },
     ],
-    applicationId: artist?.applicationId || null,
+    applicationId: artist?.applicationId || '',
     isNewFromApp: Boolean(artist?.isNewFromApp),
   });
+
+  const linkableApplications = applications.filter((app) => {
+    if (app.id === formData.applicationId) return true;
+    if (app.status !== 'approved' && app.status !== 'pending') return false;
+    const claimedByOther = existingArtists.some(
+      (a) => a.applicationId === app.id && a.id !== formData.id
+    );
+    return !claimedByOther;
+  });
+
+  const linkedAppDetails = formData.applicationId
+    ? applications.find((a) => a.id === formData.applicationId)
+    : null;
 
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
@@ -1992,6 +2275,11 @@ function ArtistProfileEditorModal({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!formData.artworkSurfaces || formData.artworkSurfaces.length === 0) {
+      alert('Please select at least one Artwork Surface (Paper and/or Canvas).');
+      return;
+    }
+
     // Supplement card slideshow photos strictly from portfolio artwork photos (never auto-add cover/spotlight or profile avatar)
     let effectiveCardPhotos = [...(formData.cardPhotos || [])];
     if (effectiveCardPhotos.length < 3) {
@@ -2003,16 +2291,23 @@ function ArtistProfileEditorModal({
       }
     }
 
+    const parsedStartingPrice = Number(formData.startingPrice);
+    const computedSlug =
+      slugifyArtistValue(formData.slug) || slugifyArtistValue(formData.name) || `artist-${Date.now().toString(36)}`;
+
     const preparedData = {
       ...formData,
+      slug: computedSlug,
       cardPhotos: effectiveCardPhotos,
       mediums: formData.mediums.split(',').map((s: string) => s.trim()).filter(Boolean),
       styles: formData.styles.split(',').map((s: string) => s.trim()).filter(Boolean),
       portraitTypes: formData.portraitTypes.split(',').map((s: string) => s.trim()).filter(Boolean),
-      startingPrice: Number(formData.startingPrice) || 2000,
+      artworkSurfaces: formData.artworkSurfaces,
+      startingPrice: Number.isFinite(parsedStartingPrice) && parsedStartingPrice > 0 ? parsedStartingPrice : 2000,
       extraHeadCharge: Math.max(0, Number(formData.extraHeadCharge) || 0),
       turnaroundDays: Number(formData.turnaroundDays) || 7,
       waitlistDays: Number(formData.waitlistDays) || 14,
+      applicationId: formData.applicationId || null,
       socialLinks: {
         instagram: formData.instagram,
         website: formData.website,
@@ -2040,11 +2335,58 @@ function ArtistProfileEditorModal({
             {formData.id && !formData.isNewFromApp ? 'Edit Portrait Artist Profile' : 'Create New Portrait Artist Profile'}
           </h2>
           <p className="text-xs text-[#6F6A60] mt-1">
-            Configures public directory card slideshow, starting price, waitlist duration, and sizes &amp; rates.
+            Configures public directory card slideshow, starting price, artwork surfaces (Paper / Canvas), waitlist duration, and sizes &amp; rates.
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-6 text-xs">
+          {/* Linked Application Mapping */}
+          <div className="p-3 bg-[#FAF8F2] border border-[#E8E1D4] rounded-sm space-y-2">
+            <div className="flex items-center justify-between gap-2">
+              <label className="text-[#6F6A60] font-semibold uppercase text-[10px] flex items-center gap-1.5">
+                <Link2 className="w-3.5 h-3.5 text-[#B99A5B]" />
+                <span>Linked Portrait Application</span>
+              </label>
+              {formData.applicationId && (
+                <span className="px-2 py-0.5 text-[10px] bg-emerald-100 text-emerald-800 border border-emerald-300 rounded-sm font-semibold">
+                  Linked ({formData.applicationId})
+                </span>
+              )}
+            </div>
+            <select
+              value={formData.applicationId}
+              onChange={(e) => {
+                const appId = e.target.value;
+                const matchedApp = applications.find((a) => a.id === appId);
+                const appSurfaces = matchedApp ? resolveAppSurfaces(matchedApp.formData) : [];
+                setFormData((prev) => ({
+                  ...prev,
+                  applicationId: appId,
+                  artworkSurfaces: appSurfaces.length > 0 ? appSurfaces : prev.artworkSurfaces,
+                }));
+              }}
+              className="w-full bg-[#FFFFFF] border border-[#E8E1D4] focus:border-[#B99A5B] text-[#171717] p-2 rounded-sm focus:outline-none cursor-pointer"
+            >
+              <option value="">-- No Application Linked (Manual Profile) --</option>
+              {linkableApplications.map((app) => {
+                const surfaces = resolveAppSurfaces(app.formData);
+                return (
+                  <option key={app.id} value={app.id}>
+                    {app.name} — {app.city || 'India'} ({surfaces.length > 0 ? surfaces.join(' & ') : 'Paper/Canvas'}) [{app.status}]
+                  </option>
+                );
+              })}
+            </select>
+            {linkedAppDetails && (
+              <p className="text-[11px] text-[#6F6A60]">
+                Applicant: <strong className="text-[#171717]">{linkedAppDetails.email}</strong> • Submitted Surfaces:{' '}
+                <strong className="text-[#8C6D2B]">
+                  {resolveAppSurfaces(linkedAppDetails.formData).join(', ') || 'Not specified'}
+                </strong>
+              </p>
+            )}
+          </div>
+
           {/* Identity & Basic Info */}
           <div className="space-y-3 p-4 bg-[#FAF8F2] rounded-sm border border-[#E8E1D4]">
             <h4 className="text-[11px] uppercase tracking-wider text-[#B99A5B] font-semibold">
@@ -2062,8 +2404,11 @@ function ArtistProfileEditorModal({
                   value={formData.name}
                   onChange={(e) => {
                     const name = e.target.value;
-                    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-                    setFormData({ ...formData, name, slug: formData.slug ? formData.slug : slug });
+                    setFormData((prev) => ({
+                      ...prev,
+                      name,
+                      slug: slugManuallyEdited ? prev.slug : slugifyArtistValue(name),
+                    }));
                   }}
                   className="w-full bg-[#FFFFFF] border border-[#E8E1D4] focus:border-[#B99A5B] text-[#171717] p-2.5 rounded-sm focus:outline-none"
                 />
@@ -2077,7 +2422,10 @@ function ArtistProfileEditorModal({
                   type="text"
                   required
                   value={formData.slug}
-                  onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
+                  onChange={(e) => {
+                    setSlugManuallyEdited(true);
+                    setFormData({ ...formData, slug: e.target.value });
+                  }}
                   className="w-full bg-[#FFFFFF] border border-[#E8E1D4] focus:border-[#B99A5B] text-[#171717] p-2.5 rounded-sm focus:outline-none font-mono"
                 />
               </div>
@@ -2286,7 +2634,7 @@ function ArtistProfileEditorModal({
                     }
                     onChange={(e) => {
                       if (e.target.value !== 'custom') {
-                        setFormData({ ...formData, startingPrice: Number(e.target.value) });
+                        setFormData({ ...formData, startingPrice: e.target.value });
                       }
                     }}
                     className="w-full bg-[#FFFFFF] border border-[#E8E1D4] text-[#171717] p-2 rounded-sm focus:outline-none cursor-pointer font-medium"
@@ -2305,8 +2653,9 @@ function ArtistProfileEditorModal({
                   <input
                     type="number"
                     required
+                    min="1"
                     value={formData.startingPrice}
-                    onChange={(e) => setFormData({ ...formData, startingPrice: Number(e.target.value) })}
+                    onChange={(e) => setFormData({ ...formData, startingPrice: e.target.value })}
                     placeholder="Exact starting amount"
                     className="w-full bg-[#FFFFFF] border border-[#E8E1D4] focus:border-[#B99A5B] text-[#171717] p-2 rounded-sm focus:outline-none font-mono"
                   />
@@ -2336,10 +2685,10 @@ function ArtistProfileEditorModal({
                   <input
                     type="number"
                     min="0"
-                    step="50"
+                    step="1"
                     value={formData.extraHeadCharge}
                     onChange={(e) =>
-                      setFormData({ ...formData, extraHeadCharge: Math.max(0, Number(e.target.value) || 0) })
+                      setFormData({ ...formData, extraHeadCharge: e.target.value })
                     }
                     placeholder="e.g. 800 (0 for none)"
                     className="w-full bg-[#FFFFFF] border border-[#E8E1D4] focus:border-[#B99A5B] text-[#171717] p-2 rounded-sm focus:outline-none font-mono"
@@ -2431,6 +2780,52 @@ function ArtistProfileEditorModal({
               <p className="text-[10px] text-[#6F6A60] mt-1">
                 Displayed on the artist's public profile page exactly as entered, preserving all lines, formatting, currency, and symbols.
               </p>
+            </div>
+
+            {/* Artwork Surfaces: Paper & Canvas */}
+            <div className="p-3 bg-[#FFFFFF] border border-[#E8E1D4] rounded-sm space-y-2">
+              <div className="flex items-center justify-between flex-wrap gap-2">
+                <label className="text-[#6F6A60] font-semibold uppercase text-[10px] flex items-center gap-1.5">
+                  <Layers className="w-3.5 h-3.5 text-[#B99A5B]" />
+                  <span>Artwork Surfaces (Paper &amp; Canvas) *</span>
+                </label>
+                <span className="text-[10px] text-[#8C6D2B] font-semibold">
+                  {formData.artworkSurfaces.length > 0
+                    ? `Selected: ${formData.artworkSurfaces.join(', ')}`
+                    : 'Select at least one surface'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2.5">
+                {['Paper', 'Canvas'].map((surface) => {
+                  const checked = formData.artworkSurfaces.includes(surface);
+                  return (
+                    <label
+                      key={surface}
+                      className={`flex items-center justify-center gap-2 p-2.5 border rounded-sm cursor-pointer transition-all text-xs font-semibold uppercase tracking-wider ${
+                        checked
+                          ? 'bg-[#B99A5B]/15 border-[#B99A5B] text-[#171717] shadow-2xs'
+                          : 'bg-[#FAF8F2] border-[#E8E1D4] text-[#6F6A60] hover:border-[#B99A5B]/60'
+                      }`}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() => {
+                          setFormData((prev) => {
+                            const exists = prev.artworkSurfaces.includes(surface);
+                            const next = exists
+                              ? prev.artworkSurfaces.filter((s: string) => s !== surface)
+                              : [...prev.artworkSurfaces, surface];
+                            return { ...prev, artworkSurfaces: next };
+                          });
+                        }}
+                        className="accent-[#B99A5B] w-4 h-4"
+                      />
+                      <span>{surface}</span>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
@@ -2722,7 +3117,7 @@ function ArtistPreviewModal({ artist, onClose }: { artist: any; onClose: () => v
           <p className="text-[#6F6A60] leading-relaxed whitespace-pre-wrap">{artist.bio}</p>
         </div>
 
-        {/* Mediums */}
+        {/* Mediums & Surfaces */}
         <div className="flex flex-wrap gap-1.5">
           {artist.mediums?.map((m: string) => (
             <span
@@ -2730,6 +3125,14 @@ function ArtistPreviewModal({ artist, onClose }: { artist: any; onClose: () => v
               className="text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#FAF8F2] text-[#171717] border border-[#E8E1D4] rounded-sm font-medium"
             >
               {m}
+            </span>
+          ))}
+          {normalizeSurfacesList(artist.artworkSurfaces).map((surface) => (
+            <span
+              key={surface}
+              className="text-[10px] uppercase tracking-wider px-2.5 py-1 bg-[#FAF6EE] text-[#8C6D2B] border border-[#B99A5B]/40 rounded-sm font-semibold"
+            >
+              Surface: {surface}
             </span>
           ))}
         </div>
